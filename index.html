@@ -1,0 +1,2412 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head>
+<meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="description" content="МОЙ ГОД — персональная система планирования жизни на 2027 год.">
+<title>МОЙ ГОД — планировщик жизни</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --paper:#f5f5f7;
+  --paper-deep:#e8e8ed;
+  --card:#ffffff;
+  --ink:#1d1d1f;
+  --muted:#6e6e73;
+  --gold:#9a7838;
+  --gold-bright:#b6924f;
+  --gold2:#ded6c8;
+  --line:#e5e5ea;
+  --sage:#3f6249;
+  --font-serif:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",sans-serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",sans-serif;
+  --shadow:0 4px 20px rgba(0,0,0,.04), 0 1px 3px rgba(0,0,0,.03);
+  --shadow-hover:0 12px 30px rgba(0,0,0,.07), 0 2px 6px rgba(0,0,0,.04);
+  --safe-bottom:max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px), var(--tg-content-safe-area-inset-bottom, 0px));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--font-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;touch-action:manipulation;overscroll-behavior-y:none}
+h1,h2,h3{font-family:var(--font-sans)!important;font-weight:600!important;letter-spacing:-.025em!important}
+button,input,textarea,select{font:inherit}
+button,[data-action],[data-nav],[data-page],[data-mobile-nav],.tile,.month,.polaroid-card,.stat.clickable{cursor:pointer;touch-action:manipulation}
+.app{max-width:1160px;margin:auto;min-height:100vh;padding:0 24px 56px;position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px;border-bottom:1px solid var(--line);gap:12px}
+.brand{font-family:var(--font-sans);font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.brand small{display:block;font:500 10px var(--font-sans);letter-spacing:.14em;color:var(--muted);margin-top:2px}
+.topright{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.yearpill{border:1px solid var(--line);background:var(--card);padding:6px 13px;border-radius:980px;color:var(--ink);font-size:12px;font-weight:500;letter-spacing:.01em;white-space:nowrap}
+.syncpill{font-size:12px;font-weight:500;color:var(--sage);background:rgba(63,98,73,.09);padding:6px 13px;border-radius:980px;white-space:nowrap;border:1px solid rgba(63,98,73,.18);transition:.18s}
+.syncpill:hover{background:rgba(63,98,73,.15)}
+.layout{display:grid;grid-template-columns:236px 1fr;gap:28px;padding-top:26px}
+.nav{position:sticky;top:18px;align-self:start;background:#ffffff;border:1px solid rgba(0,0,0,.06);border-radius:20px;padding:12px;z-index:5;box-shadow:var(--shadow)}
+.nav button{width:100%;text-align:left;background:none;border:0;padding:10px 14px;border-radius:12px;color:#424245;font-size:13.5px;font-weight:500;margin:2px 0;transition:.16s;letter-spacing:-.01em}
+.nav button.active,.nav button:hover{background:#f2f2f7;color:var(--ink);font-weight:600}
+.content{min-width:0;position:relative;z-index:2}
+.hero{background:var(--card);border:1px solid rgba(0,0,0,.05);border-radius:24px;padding:34px 36px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(154,120,56,.12);border-radius:50%;right:-80px;top:-120px;box-shadow:0 0 0 24px rgba(154,120,56,.02);pointer-events:none;z-index:0}
+.hero > *{position:relative;z-index:1}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.hero h1{font:600 36px/1.12 var(--font-sans);letter-spacing:-.03em;margin:10px 0 12px;color:var(--ink)}
+.hero p{color:var(--muted);max-width:580px;margin:0;font-size:15px;line-height:1.58;letter-spacing:-.01em}
+.hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#ffffff;border-radius:980px;padding:10px 20px;font-size:13.5px;font-weight:500;letter-spacing:-.01em;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:6px;position:relative;z-index:2}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:#f5f5f7;color:var(--ink);border-color:transparent;box-shadow:none}
+.btn.secondary:hover{background:#ebebf0;opacity:1}
+.btn.gold{background:var(--ink);border-color:var(--ink);color:#ffffff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.btn.gold:hover{background:#333336;border-color:#333336;opacity:1}
+.btn.danger{background:transparent;color:#d93829;border-color:#f2c9c5;box-shadow:none}
+.btn.danger:hover{background:#fdf3f2;opacity:1}
+.btn.sm{padding:6px 13px;font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 16px}
+.sectionhead h2{font:600 26px/1.18 var(--font-sans);letter-spacing:-.025em;margin:2px 0 0;color:var(--ink)}
+.sectionhead p{color:var(--muted);font-size:14px;margin:5px 0 0;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile,.panel{background:var(--card);border:1px solid rgba(0,0,0,.05);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.tile{min-height:134px;cursor:pointer;transition:all .2s ease;position:relative}
+.tile *{pointer-events:none}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.tile .num{font:600 15px var(--font-sans);color:var(--gold);letter-spacing:.02em}
+.tile h3{font:600 19px/1.25 var(--font-sans);letter-spacing:-.02em;margin:8px 0 5px;color:var(--ink)}
+.tile p,.muted{color:var(--muted);font-size:13.5px;margin:0;line-height:1.5;letter-spacing:-.008em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid rgba(0,0,0,.05);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);transition:.18s}
+.stat.clickable{cursor:pointer}
+.stat.clickable *{pointer-events:none}
+.stat.clickable:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.stat strong{font:600 27px/1.15 var(--font-sans);letter-spacing:-.03em;display:block;color:var(--ink)}
+.stat span{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:-.005em}
+.progress{height:5px;background:#e8dfd0;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-bright));border-radius:20px;transition:width .35s ease}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}
+.field label{font-size:12px;font-weight:500;color:#6c665a;letter-spacing:.01em}
+.field input,.field textarea,.field select{width:100%;background:#fcfaf5;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink);outline:none;font-size:15.5px;transition:border-color .18s,box-shadow .18s}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);background:#fffefb;box-shadow:0 0 0 3px rgba(157,122,60,.09)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.tag{display:inline-block;background:#f2eadb;border:1px solid rgba(217,199,164,.55);color:#6e562b;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:.01em}
+.tag.warn{background:#f8eae6;border-color:#e5c3bc;color:#943d32}
+.tag.remind{background:#eaf0eb;border-color:#c6d5c9;color:#3d5743}
+.del{border:0;background:none;color:#a8a091;font-size:21px;padding:4px 10px;transition:.15s}
+.del:hover{color:#9e3f35}
+.wheelwrap{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr);gap:24px;align-items:center}
+.wheel{width:100%;max-width:390px;margin:auto;display:block}
+.rangeRow{display:grid;grid-template-columns:1fr 48px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rangeLabels{display:flex;justify-content:space-between;font-size:10px;color:#9c9485;margin-top:-2px}
+input[type=range]{accent-color:var(--gold);width:100%;height:28px}
+.focus-card{display:grid;grid-template-columns:225px 1fr;gap:18px;align-items:start;background:#fcfaf5;border:1px solid var(--gold2);border-radius:16px;padding:18px;margin-bottom:12px}
+.focus-steps{display:flex;flex-direction:column;gap:8px}
+.focus-step-row{display:flex;align-items:center;gap:8px}
+.focus-step-row span{font:500 14px var(--font-serif);color:var(--gold);min-width:18px}
+.focus-step-row input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);font-size:14px;outline:none}
+.focus-step-row input:focus{border-color:var(--gold)}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.month{border:1px solid rgba(217,199,164,.65);border-radius:16px;padding:16px;background:var(--card);min-height:112px;cursor:pointer;transition:.2s;box-shadow:0 6px 20px rgba(32,26,18,.03)}
+.month *{pointer-events:none}
+.month:hover,.month.selected{border-color:var(--gold);background:#fbf6ec;transform:translateY(-2px);box-shadow:var(--shadow)}
+.month strong{font:500 20px var(--font-serif);display:block;margin-bottom:6px;color:var(--ink)}
+.month small{color:var(--muted);font-size:12.5px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:7px 0;cursor:pointer}
+.check input{accent-color:var(--sage);margin-top:3px;width:18px;height:18px}
+.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--gold2);border-radius:16px;font-size:13.5px;background:rgba(255,254,251,.5)}
+.footer{color:#9a9182;font-size:11px;letter-spacing:.06em;text-align:center;padding:34px 0 12px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:rgba(28,27,25,.94);color:#fffefb;padding:11px 20px;border-radius:30px;font-size:12.5px;letter-spacing:.01em;opacity:0;pointer-events:none;transition:.2s;z-index:10002;max-width:90vw;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.toast.show{opacity:1}
+.mobilebar{display:none}
+.modal-backdrop{position:fixed;inset:0;background:rgba(28,27,25,.52);display:none;align-items:center;justify-content:center;padding:16px;z-index:10001}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--gold2);border-radius:22px;padding:26px;max-width:460px;width:100%;box-shadow:0 24px 60px rgba(24,20,14,.22);max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal h3{font:500 24px/1.2 var(--font-serif);margin:0 0 8px;color:var(--ink)}
+.tabs{display:flex;gap:6px;background:#efe8da;padding:4px;border-radius:12px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font-size:13px;color:var(--muted)}
+.tabs button.active{background:var(--card);color:var(--ink);font-weight:500;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.auth-banner{background:linear-gradient(135deg,#fbf6ec 0%,#f5ecdc 100%);border:1px solid var(--gold2);border-radius:18px;padding:16px 20px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Карточки-квадратики месяца (карта желаний месяца) */
+.wish-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.wish-card{background:var(--card);border:1px solid rgba(217,199,164,.7);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:.2s}
+.wish-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.wish-photo{position:relative;width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#f5efe2 0%,#eae0ce 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.wish-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.wish-photo-add{width:100%;height:100%;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#826a3b;transition:.15s}
+.wish-photo-add *{pointer-events:none}
+.wish-photo-add:hover{background:rgba(157,122,60,.08)}
+.wish-photo-add b{width:46px;height:46px;border-radius:50%;border:1.5px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:300;color:var(--gold);background:rgba(255,254,251,.85)}
+.wish-photo-add span{font-size:11.5px;color:var(--muted)}
+.wish-photo-edit{position:absolute;top:10px;right:10px;border:0;background:rgba(28,27,25,.66);color:#fffefb;border-radius:20px;padding:5px 10px;font-size:11px;z-index:2}
+.wish-photo-del{position:absolute;top:10px;left:10px;border:0;background:rgba(28,27,25,.66);color:#fffefb;border-radius:50%;width:26px;height:26px;font-size:14px;line-height:1;z-index:2}
+.wish-body{padding:15px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wish-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.wish-title-check{display:flex;align-items:flex-start;gap:8px;cursor:pointer;flex:1}
+.wish-title-check input{accent-color:var(--sage);margin-top:4px;width:16px;height:16px;flex-shrink:0}
+.wish-title-text{font:500 18px/1.22 var(--font-serif);color:var(--ink)}
+.wish-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.wish-date-pill{display:inline-flex;align-items:center;gap:5px;background:#f3ecdf;border:1px solid var(--gold2);border-radius:20px;padding:3px 9px;font-size:11px;color:#6e562b}
+.wish-date-pill input[type=date]{border:0;background:transparent;color:#6e562b;font-size:11px;padding:0;outline:none;max-width:112px}
+.wish-steps{margin-top:4px;padding-top:9px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.wish-steps-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.wish-step-item{display:flex;align-items:center;gap:6px}
+.wish-step-item input[type=checkbox]{accent-color:var(--sage);width:14px;height:14px;flex-shrink:0}
+.wish-step-item input[type=text]{flex:1;min-width:0;border:0;border-bottom:1px solid transparent;background:transparent;font-size:12.5px;color:var(--ink);padding:2px 0;outline:none}
+.wish-step-item input[type=text]:focus{border-bottom-color:var(--gold)}
+
+/* Эффект бумажных фотографий, разложенных по столу (Polaroid / реальные фото) */
+.polaroid-table{
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  padding:34px 20px 44px;
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255,253,248,.82), transparent 55%),
+    radial-gradient(circle at 82% 85%, rgba(219,207,186,.5), transparent 60%),
+    linear-gradient(145deg, #f1eadc 0%, #e5dac6 100%);
+  border:1px solid var(--gold2);
+  box-shadow:inset 0 2px 14px rgba(48,42,30,.06);
+  overflow:hidden;
+}
+.polaroid-card{
+  position:relative;
+  width:214px;
+  background:linear-gradient(175deg, #ffffff 0%, #fbf9f4 65%, #f3efe6 100%);
+  padding:11px 11px 16px;
+  margin:-12px -10px;
+  border-radius:3px;
+  border:1px solid rgba(226,218,204,.9);
+  box-shadow:
+    0 12px 26px rgba(34,29,21,.15),
+    0 3px 7px rgba(34,29,21,.09),
+    inset 0 0 0 1px rgba(255,255,255,.9);
+  cursor:pointer;
+  transition:transform .26s cubic-bezier(.22,.68,0,1.2), box-shadow .26s ease, z-index 0s;
+  user-select:none;
+}
+.polaroid-card *{pointer-events:none}
+.polaroid-card:before,
+.polaroid-card:after{
+  content:"";
+  position:absolute;
+  bottom:9px;
+  width:44%;
+  height:14px;
+  box-shadow:0 12px 14px rgba(28,24,18,.26);
+  z-index:-1;
+  pointer-events:none;
+}
+.polaroid-card:before{left:8px;transform:rotate(-3.2deg)}
+.polaroid-card:after{right:8px;transform:rotate(3.2deg)}
+.polaroid-card:hover{
+  transform:rotate(0deg) scale(1.06) translateY(-6px)!important;
+  z-index:30!important;
+  box-shadow:
+    0 24px 44px rgba(34,29,21,.22),
+    0 6px 14px rgba(34,29,21,.12);
+}
+.polaroid-img-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#ebe4d7;
+  box-shadow:inset 0 0 14px rgba(28,24,18,.14);
+}
+.polaroid-img-wrap:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,.16) 0%, transparent 45%, rgba(30,24,16,.07) 100%);
+  pointer-events:none;
+}
+.polaroid-img-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.polaroid-caption{
+  padding-top:10px;
+  text-align:left;
+}
+.polaroid-month{
+  font-size:9.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:block;
+  margin-bottom:2px;
+  font-weight:600;
+}
+.polaroid-title{
+  font:500 17px/1.18 var(--font-serif);
+  color:var(--ink);
+  display:block;
+}
+.polaroid-date{
+  font-size:10.5px;
+  color:var(--muted);
+  margin-top:3px;
+  display:block;
+}
+
+.board-mode .wish-hide{display:none!important}
+.board-mode .polaroid-table{padding:24px 12px 32px}
+.board-mode .polaroid-card{width:196px;padding:9px 9px 14px;margin:-14px -12px}
+
+.mobile-menu-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.mobile-menu-item{width:100%;text-align:left;background:#fcfaf5;border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-size:15px;color:var(--ink);display:flex;align-items:center;justify-content:space-between}
+.mobile-menu-item *{pointer-events:none}
+.mobile-menu-item.active{background:#f1eadc;border-color:var(--gold);color:#6e562b;font-weight:600}
+
+@media(max-width:900px){
+  .wish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .app{padding:0 14px calc(98px + var(--safe-bottom))}
+  .top{padding:15px 0}
+  .brand{font-size:21px;letter-spacing:.14em}
+  .layout{display:block;padding-top:15px}
+  .nav{display:none}
+  .hero{padding:24px 18px}
+  .hero h1{font-size:31px}
+  .grid{grid-template-columns:1fr 1fr;gap:9px}
+  .tile{padding:14px;min-height:122px}
+  .tile h3{font-size:18px}
+  .stats{gap:7px}
+  .stat{padding:11px 10px}
+  .stat strong{font-size:23px}
+  .formgrid{grid-template-columns:1fr}
+  .wheelwrap{grid-template-columns:1fr}
+  .focus-card{grid-template-columns:1fr;gap:12px}
+  .months{grid-template-columns:repeat(2,1fr)}
+  .wish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .wish-body{padding:11px}
+  .wish-title-text{font-size:15.5px}
+  .polaroid-table{padding:24px 8px 34px}
+  .polaroid-card{width:46%;max-width:176px;padding:8px 8px 12px;margin:-9px -7px}
+  .polaroid-title{font-size:15px}
+  .board-mode .polaroid-card{width:152px;padding:7px 7px 11px;margin:-11px -11px}
+  .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-top:1px solid #e5e5ea;padding:7px 6px calc(9px + var(--safe-bottom));justify-content:space-around;z-index:9999;pointer-events:auto;box-shadow:0 -4px 20px rgba(0,0,0,.05)}
+  .mobilebar button{background:none;border:0;color:#6e6e73;font-size:10px;font-weight:500;letter-spacing:.01em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;min-width:54px;flex:1;position:relative;pointer-events:auto;-webkit-user-select:none;user-select:none}
+  .mobilebar button *{pointer-events:none}
+  .mobilebar .nav-ico{width:34px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+  .mobilebar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .mobilebar button.active{color:var(--gold);font-weight:600}
+  .mobilebar button.active .nav-ico{background:rgba(154,120,56,.13)}
+  .sectionhead h2{font-size:27px}
+}
+.btn *{pointer-events:none}
+.nav button *{pointer-events:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand">МОЙ ГОД<small>ПРОЕКТИРУЙ. ДЕЙСТВУЙ. ЖИВИ.</small></div>
+  <div class="topright">
+    <button type="button" class="syncpill" id="syncStatus" data-action="open-auth">Облако: Войти</button>
+    <span class="yearpill" id="yearLabel">2027 · МОЙ ПЛАН</span>
+  </div>
+</header>
+<div class="layout">
+<aside class="nav" id="sideNav">
+  <button type="button" data-page="home" class="active">Главная</button>
+  <button type="button" data-page="months">Мой год</button>
+  <button type="button" data-page="vision">Карта желаний</button>
+  <button type="button" data-page="goals">Желания и цели</button>
+  <button type="button" data-page="wheel">Колесо баланса</button>
+  <button type="button" data-page="future">Путешествие в будущее</button>
+  <button type="button" data-page="review">Итоги года</button>
+  <button type="button" data-page="hobbies">Хочу попробовать</button>
+  <button type="button" data-page="settings">Аккаунт и данные</button>
+</aside>
+<main class="content" id="main"></main>
+</div>
+<div class="footer">МОЙ ГОД · Личное пространство для планирования жизни · v3.2</div>
+</div>
+
+<nav class="mobilebar" id="mobileNav" aria-label="Нижнее меню">
+  <button type="button" data-page="home" class="active">
+    <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5v9.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.75 20v-5.25a2.25 2.25 0 0 1 4.5 0V20"/></svg></span>
+    <span>Главная</span>
+  </button>
+  <button type="button" data-page="months">
+    <span class="nav-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M8 3.2v3.3M16 3.2v3.3"/><circle cx="8.5" cy="13.5" r=".7" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r=".7" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r=".7" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17" r=".7" fill="currentColor" stroke="none"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></svg></span>
+    <span>Мой год</span>
+  </button>
+  <button type="button" data-page="vision">
+    <span class="nav-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="m4.5 17.5 4.8-4.8a1.4 1.4 0 0 1 2 0l2.4 2.4"/><path d="m12.8 14.5 1.9-1.9a1.4 1.4 0 0 1 2 0l3.3 3.3"/><path d="M15.5 8.2v2.1M14.45 9.25h2.1"/></svg></span>
+    <span>Карта</span>
+  </button>
+  <button type="button" data-page="goals">
+    <span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+    <span>Цели</span>
+  </button>
+  <button type="button" data-action="open-mobile-menu" id="mobileMoreBtn">
+    <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4.5 7.5h15"/><path d="M4.5 12h10.5"/><path d="M4.5 16.5h13"/></svg></span>
+    <span>Меню</span>
+  </button>
+</nav>
+
+<input type="file" id="cardPhotoInput" accept="image/*" hidden>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast" id="toast">Сохранено</div>
+
+<script>
+const SUPABASE_URL = 'https://sktdzgzzthmhtslmltac.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_5DhJevtuh0t17B1vvabFFQ_OlkGbD48';
+let sb = null;
+
+function loadExternalScript(src) {
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.head.appendChild(s);
+  });
+}
+
+const KEY = 'moi-god-v1';
+const ACCOUNT_KEY = 'moi-god-account-v1';
+const spheres = ['Здоровье и внешность','Семья и дети','Отношения с партнёром','Деньги','Работа и карьера','Бизнес и самореализация','Отдых и путешествия','Развитие и хобби'];
+const months = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const monthsGen = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const startMonthIdx = 0;
+
+const menuItems = [
+  { id: 'home', label: 'Главная' },
+  { id: 'months', label: 'Мой год' },
+  { id: 'vision', label: 'Карта желаний' },
+  { id: 'goals', label: 'Желания и цели' },
+  { id: 'wheel', label: 'Колесо баланса' },
+  { id: 'future', label: 'Путешествие в будущее' },
+  { id: 'review', label: 'Итоги года' },
+  { id: 'hobbies', label: 'Хочу попробовать' },
+  { id: 'settings', label: 'Аккаунт и данные' }
+];
+
+let tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+let telegramUserId = null;
+
+function haptic(type = 'light') {
+  if (!tg || !tg.HapticFeedback) return;
+  try {
+    if (type === 'success' || type === 'warning' || type === 'error') {
+      tg.HapticFeedback.notificationOccurred(type);
+    } else {
+      tg.HapticFeedback.impactOccurred(type);
+    }
+  } catch (e) {}
+}
+
+function setupTelegramWebApp() {
+  tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  if (!tg) return;
+  try {
+    tg.ready();
+    tg.expand();
+    if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#f5f5f7');
+    if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#f5f5f7');
+    if (typeof tg.isVersionAtLeast === 'function' && tg.isVersionAtLeast('7.7') && typeof tg.disableVerticalSwipes === 'function') {
+      tg.disableVerticalSwipes();
+    }
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
+      telegramUserId = 'tg_' + String(tg.initDataUnsafe.user.id);
+    }
+    if (typeof tg.onEvent === 'function') {
+      tg.onEvent('viewportChanged', () => {
+        updateTelegramBackButton();
+      });
+    }
+    if (tg.BackButton && !tg.BackButton._moigodBound) {
+      tg.BackButton._moigodBound = true;
+      tg.BackButton.onClick(() => {
+        const modalOpen = document.getElementById('modalBackdrop')?.classList.contains('open');
+        if (modalOpen) { closeModal(); return; }
+        if (visionBoardMode) { visionBoardMode = false; render(); return; }
+        if (yearBoardMode) { yearBoardMode = false; render(); return; }
+        if (page === 'months' && activeMonth !== null) { activeMonth = null; render(); return; }
+        if (page !== 'home') { nav('home'); }
+      });
+    }
+    updateTelegramBackButton();
+    setSyncLabel(getSyncPillText());
+  } catch (e) {}
+}
+
+setupTelegramWebApp();
+
+let savedAccount = null;
+try {
+  savedAccount = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || 'null');
+} catch (e) {}
+
+let page = 'home';
+let activeMonth = null;
+let visionBoardMode = false;
+let yearBoardMode = false;
+let pendingPhotoTarget = null;
+let saveTimer = null;
+
+function blank() {
+  return {
+    year: 2027,
+    review: {},
+    ratings: Array(8).fill(5),
+    wheelPriority: '',
+    wheelActions: {},
+    wheelScheduled: {},
+    future: {},
+    goals: [],
+    hobbies: [],
+    experiences: [],
+    monthly: {},
+    reflections: {}
+  };
+}
+
+function sanitizeData(raw) {
+  const base = blank();
+  const d = (raw && typeof raw === 'object') ? { ...base, ...raw } : base;
+  if (!d.year || d.year < 2027) d.year = 2027;
+  d.review = (d.review && typeof d.review === 'object') ? d.review : {};
+  d.ratings = Array.isArray(d.ratings) && d.ratings.length === 8 ? d.ratings.map(v => Math.min(10, Math.max(1, Number(v) || 5))) : Array(8).fill(5);
+  d.wheelPriority = String(d.wheelPriority || '');
+  d.wheelActions = (d.wheelActions && typeof d.wheelActions === 'object') ? d.wheelActions : {};
+  d.wheelScheduled = (d.wheelScheduled && typeof d.wheelScheduled === 'object') ? d.wheelScheduled : {};
+  d.future = (d.future && typeof d.future === 'object') ? d.future : {};
+  d.goals = Array.isArray(d.goals) ? d.goals : [];
+  d.hobbies = Array.isArray(d.hobbies) ? d.hobbies : [];
+  d.experiences = Array.isArray(d.experiences) ? d.experiences : [];
+  d.monthly = (d.monthly && typeof d.monthly === 'object') ? d.monthly : {};
+  d.reflections = (d.reflections && typeof d.reflections === 'object') ? d.reflections : {};
+  return d;
+}
+
+let data = loadLocal();
+
+function ensureTaskShape(t, mi) {
+  if (!t || typeof t !== 'object') return;
+  if (!Array.isArray(t.steps) || t.steps.length < 3) {
+    const old = Array.isArray(t.steps) ? t.steps : [];
+    t.steps = [0, 1, 2].map(idx => {
+      const s = old[idx];
+      if (s && typeof s === 'object') return { text: String(s.text || ''), done: !!s.done };
+      return { text: typeof s === 'string' ? s : '', done: false };
+    });
+  }
+  if (typeof t.photo !== 'string') t.photo = '';
+  if (typeof t.dueDate !== 'string') t.dueDate = '';
+  if (typeof t.note !== 'string') t.note = '';
+  if (typeof t.reminder !== 'boolean') t.reminder = false;
+  if (typeof t.reminderTime !== 'string') t.reminderTime = '10:00';
+}
+
+function syncGoalsToMonths() {
+  let changed = false;
+  (data.goals || []).forEach(g => {
+    if (!g.id) {
+      g.id = 'g_' + Math.random().toString(36).slice(2, 9);
+      changed = true;
+    }
+    if (g.month !== '' && g.month !== undefined && g.month !== null) {
+      const mi = +g.month;
+      if (!isNaN(mi) && mi >= 0 && mi < 12) {
+        data.monthly[mi] ??= [];
+        const exists = data.monthly[mi].some(t =>
+          (t.goalId && t.goalId === g.id && t.autoFromGoal) ||
+          (t.goal === g.title && t.text === g.title)
+        );
+        if (!exists && !g._removedFromMonth) {
+          data.monthly[mi].push({
+            text: g.title,
+            goal: g.title,
+            goalId: g.id,
+            autoFromGoal: true,
+            done: false,
+            photo: '',
+            dueDate: '',
+            steps: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
+            note: g.why || '',
+            reminder: false,
+            reminderTime: '10:00'
+          });
+          changed = true;
+        }
+      }
+    }
+  });
+  for (let m = 0; m < 12; m++) {
+    if (Array.isArray(data.monthly[m])) {
+      data.monthly[m].forEach(t => ensureTaskShape(t, m));
+    }
+  }
+  return changed;
+}
+
+function loadLocal() {
+  try {
+    const loaded = sanitizeData(JSON.parse(localStorage.getItem(KEY) || '{}'));
+    data = loaded;
+    syncGoalsToMonths();
+    return loaded;
+  } catch (e) {
+    return blank();
+  }
+}
+
+function getUnscheduledItems() {
+  const list = [];
+  data.wheelActions ??= {};
+  data.wheelScheduled ??= {};
+  for (let i = 0; i < spheres.length; i++) {
+    if ((data.ratings[i] || 5) < 5) {
+      const steps = data.wheelActions[i] || ['', '', ''];
+      for (let s = 0; s < 3; s++) {
+        const text = (steps[s] || '').trim();
+        const key = `${i}_${s}`;
+        if (text && !data.wheelScheduled[key]) {
+          list.push({
+            source: 'wheel',
+            key,
+            sphereIdx: i,
+            stepIdx: s,
+            badge: 'Колесо баланса · ' + spheres[i],
+            text
+          });
+        }
+      }
+    }
+  }
+  (data.hobbies || []).forEach((h, hi) => {
+    if (!h.id) h.id = 'h_' + hi + '_' + Math.random().toString(36).slice(2, 6);
+    if ((h.month === '' || h.month === undefined || h.month === null) && !h.done && !h._dismissedInbox) {
+      list.push({
+        source: 'hobby',
+        key: h.id,
+        hobbyIdx: hi,
+        badge: 'Хочу попробовать',
+        text: h.title
+      });
+    }
+  });
+  return list;
+}
+
+function getAllVisionPhotos() {
+  const photos = [];
+  for (let mi = 0; mi < 12; mi++) {
+    const arr = data.monthly[mi] || [];
+    arr.forEach((t, ti) => {
+      if (t && t.photo) {
+        photos.push({
+          mi,
+          ti,
+          monthName: months[mi],
+          text: t.text || '',
+          goal: t.goal || '',
+          dueDate: t.dueDate || '',
+          done: !!t.done,
+          photo: t.photo,
+          steps: (t.steps || []).filter(s => s && s.text && s.text.trim())
+        });
+      }
+    });
+  }
+  return photos;
+}
+
+function getTotalExperiencesCount() {
+  const doneHobbies = (data.hobbies || []).filter(h => h.done).length;
+  const customExp = (data.experiences || []).length;
+  return doneHobbies + customExp;
+}
+
+function getUserDisplayName() {
+  if (savedAccount && savedAccount.name && savedAccount.name.trim()) {
+    return savedAccount.name.trim();
+  }
+  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
+    return tg.initDataUnsafe.user.first_name;
+  }
+  return '';
+}
+
+function getActiveCloudId() {
+  if (savedAccount && savedAccount.email) {
+    return 'email_' + savedAccount.email.toLowerCase().trim();
+  }
+  if (telegramUserId) {
+    return telegramUserId;
+  }
+  return null;
+}
+
+function setSyncLabel(text) {
+  const el = document.getElementById('syncStatus');
+  if (el) el.textContent = text;
+}
+
+function getSyncPillText() {
+  if (!savedAccount) return telegramUserId ? 'Telegram ✓' : 'Войти в облако';
+  const label = getUserDisplayName() || savedAccount.email;
+  return savedAccount.verified ? `${label} ✓` : `${label} · неподтв.`;
+}
+
+async function hashPassword(str) {
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str + '_moigod_salt'));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (e) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+}
+
+async function initCloud() {
+  const cloudId = getActiveCloudId();
+  if (!sb || !cloudId) {
+    setSyncLabel('Войти в облако');
+    return;
+  }
+  setSyncLabel('Синхронизация...');
+  try {
+    const { data: sessionData } = await sb.auth.getSession();
+    if (sessionData && sessionData.session && sessionData.session.user && savedAccount) {
+      if (sessionData.session.user.email_confirmed_at && !savedAccount.verified) {
+        savedAccount.verified = true;
+        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(savedAccount));
+      }
+    }
+
+    const { data: row, error } = await sb
+      .from('user_plans')
+      .select('data')
+      .eq('telegram_id', cloudId)
+      .maybeSingle();
+
+    if (!error && row && row.data) {
+      const remoteData = { ...row.data };
+      if (remoteData._profile_name && savedAccount && !savedAccount.name) {
+        savedAccount.name = remoteData._profile_name;
+        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(savedAccount));
+      }
+      delete remoteData._auth_hash;
+      delete remoteData._profile_name;
+      data = sanitizeData(remoteData);
+      syncGoalsToMonths();
+      localStorage.setItem(KEY, JSON.stringify(data));
+      render();
+    } else if (!error && !row) {
+      await pushToCloud();
+    }
+    setSyncLabel(getSyncPillText());
+  } catch (e) {
+    setSyncLabel(savedAccount ? getSyncPillText() : 'Офлайн');
+  }
+}
+
+async function pushToCloud() {
+  const cloudId = getActiveCloudId();
+  if (!sb || !cloudId) return;
+  setSyncLabel('Сохранение...');
+  try {
+    const payload = { ...data };
+    if (savedAccount && savedAccount.hash) {
+      payload._auth_hash = savedAccount.hash;
+    }
+    if (savedAccount && savedAccount.name) {
+      payload._profile_name = savedAccount.name;
+    }
+    const { error } = await sb
+      .from('user_plans')
+      .upsert({
+        telegram_id: cloudId,
+        data: payload,
+        updated_at: new Date().toISOString()
+      });
+    setSyncLabel(error ? 'Ошибка сети' : getSyncPillText());
+  } catch (e) {
+    setSyncLabel('Ошибка сети');
+  }
+}
+
+function save(msg = true) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch (e) {
+    toast('Память браузера заполнена — попробуй удалить лишнее фото');
+  }
+  if (msg) toast('Сохранено');
+  if (sb && getActiveCloudId()) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(pushToCloud, 650);
+  }
+}
+
+function toast(t) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = t;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2100);
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function formatRuDate(iso) {
+  if (!iso) return '';
+  const parts = String(iso).split('-');
+  if (parts.length !== 3) return iso;
+  const m = parseInt(parts[1], 10) - 1;
+  const d = parseInt(parts[2], 10);
+  if (isNaN(m) || isNaN(d) || !monthsGen[m]) return iso;
+  return `${d} ${monthsGen[m]}`;
+}
+
+function updateTelegramBackButton() {
+  if (!tg || !tg.BackButton) return;
+  try {
+    const modalOpen = document.getElementById('modalBackdrop')?.classList.contains('open');
+    const needBack = modalOpen || visionBoardMode || yearBoardMode || (page === 'months' && activeMonth !== null) || page !== 'home';
+    if (needBack) tg.BackButton.show();
+    else tg.BackButton.hide();
+  } catch (e) {}
+}
+
+function openModal(html) {
+  document.getElementById('modalBox').innerHTML = html;
+  document.getElementById('modalBackdrop').classList.add('open');
+  updateTelegramBackButton();
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  updateTelegramBackButton();
+}
+
+function openMobileMenuModal() {
+  haptic('light');
+  openModal(`
+    <div class="eyebrow">РАЗДЕЛЫ ПЛАНИРОВЩИКА</div>
+    <h3 style="margin-top:4px;margin-bottom:10px">Меню</h3>
+    <div class="mobile-menu-list">
+      ${menuItems.map(item => `
+        <button type="button" class="mobile-menu-item drawer-item ${page === item.id ? 'active' : ''}" data-mobile-nav="${item.id}">
+          <span>${item.label}</span>
+          <span style="color:var(--gold);font-size:13px">→</span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button type="button" class="btn secondary" data-action="close-modal">Закрыть</button>
+    </div>
+  `);
+}
+
+function nav(p, opts = {}) {
+  if (!pages[p]) return;
+  haptic('light');
+  page = p;
+  if (p === 'months' && opts.month !== undefined) {
+    activeMonth = opts.month;
+  } else if (p === 'months' && !opts.keepMonth) {
+    activeMonth = null;
+  }
+  if (p !== 'months') visionBoardMode = false;
+  if (p !== 'vision') yearBoardMode = false;
+
+  document.querySelectorAll('#sideNav [data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  const mainMobTabs = ['home', 'months', 'vision', 'goals'];
+  document.querySelectorAll('#mobileNav [data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  const moreBtn = document.getElementById('mobileMoreBtn');
+  if (moreBtn) moreBtn.classList.toggle('active', !mainMobTabs.includes(p));
+
+  render();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function head(title, sub, action = '') {
+  return `<div class="sectionhead"><div><div class="eyebrow">МОЙ ${data.year} ГОД</div><h2>${title}</h2><p>${sub || ''}</p></div>${action}</div>`;
+}
+
+function render() {
+  document.getElementById('yearLabel').textContent = data.year + ' · МОЙ ПЛАН';
+  const m = document.getElementById('main');
+  m.innerHTML = pages[page]();
+  wire();
+  updateTelegramBackButton();
+}
+
+function openGoalsListModal() {
+  haptic('light');
+  openModal(`
+    <div class="eyebrow">МОЙ ${data.year} ГОД</div>
+    <h3 style="margin-top:4px">Все записанные цели (${data.goals.length})</h3>
+    ${data.goals.length ? `
+      <div style="margin-top:10px">
+        ${data.goals.map((g, idx) => `
+          <div class="item" style="padding:10px 0">
+            <div style="font:500 17px var(--font-serif);color:var(--ink)">${idx + 1}. ${esc(g.title)}</div>
+            <div class="row" style="margin-top:5px">
+              <span class="tag">${spheres[g.sphere] || 'Сфера'}</span>
+              ${g.month !== '' && g.month !== undefined ? `<span class="tag">${months[+g.month]}</span>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    ` : '<div class="empty" style="margin:12px 0">Пока не записано ни одной цели.</div>'}
+    <div class="row" style="justify-content:flex-end;margin-top:16px">
+      <button type="button" class="btn secondary" data-action="close-modal">Закрыть</button>
+      <button type="button" class="btn gold" data-action="go-goals-page">Добавить цель</button>
+    </div>
+  `);
+}
+
+function openExperiencesModal() {
+  haptic('light');
+  const doneHobbies = (data.hobbies || []).filter(h => h.done);
+  const customExp = data.experiences || [];
+  const total = doneHobbies.length + customExp.length;
+
+  openModal(`
+    <div class="eyebrow">КОПИЛКА ВПЕЧАТЛЕНИЙ</div>
+    <h3 style="margin-top:4px">Новые впечатления · ${total}</h3>
+    <p class="muted" style="margin-bottom:12px">Нажимай «+», чтобы записывать яркие моменты, новые места и эмоции этого года.</p>
+    <div class="row" style="margin-bottom:12px;flex-wrap:nowrap">
+      <input type="text" id="newExpInput" placeholder="Что нового ты попробовала или прожила?" style="flex:1;background:#fcfaf5;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;outline:none">
+      <button type="button" class="btn gold" data-action="add-experience" style="padding:10px 15px;font-size:18px;line-height:1" title="Добавить впечатление">+</button>
+    </div>
+    ${total ? `
+      <div style="max-height:44vh;overflow-y:auto">
+        ${customExp.map((exp, idx) => `
+          <div class="between item" style="padding:9px 0">
+            <div>
+              <div style="font-size:14px;font-weight:500">${esc(exp.title)}</div>
+              ${exp.date ? `<small class="muted">${formatRuDate(exp.date)}</small>` : ''}
+            </div>
+            <button type="button" class="del" data-action="del-experience" data-index="${idx}" title="Удалить">×</button>
+          </div>
+        `).join('')}
+        ${doneHobbies.map(h => `
+          <div class="between item" style="padding:9px 0">
+            <div>
+              <div style="font-size:14px;font-weight:500">${esc(h.title)}</div>
+              <span class="tag" style="margin-top:3px">Из «Хочу попробовать» ✓</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    ` : '<div class="empty">Нажми «+» выше, чтобы добавить своё первое новое впечатление!</div>'}
+    <div class="row" style="justify-content:flex-end;margin-top:16px">
+      <button type="button" class="btn secondary" data-action="close-modal">Готово</button>
+    </div>
+  `);
+}
+
+function openAuthModal(mode = 'login') {
+  openModal(`
+    <div class="eyebrow">ОБЛАЧНЫЙ АККАУНТ</div>
+    <h3 style="margin-top:4px">${mode === 'login' ? 'Вход в планировщик' : (mode === 'reset' ? 'Восстановление пароля' : 'Регистрация аккаунта')}</h3>
+    <p class="muted" style="margin-bottom:14px">${mode === 'reset'
+      ? 'Укажи почту, на которую зарегистрирован аккаунт — мы отправим ссылку для создания нового пароля.'
+      : 'Укажи имя, почту и пароль, чтобы сохранять свой план в облаке и при необходимости восстанавливать доступ по почте.'}</p>
+    ${mode !== 'reset' ? `<div class="tabs">
+      <button type="button" class="${mode === 'login' ? 'active' : ''}" data-action="auth-tab" data-mode="login" style="white-space:nowrap">Войти</button>
+      <button type="button" class="${mode === 'register' ? 'active' : ''}" data-action="auth-tab" data-mode="register" style="white-space:nowrap">Регистрация</button>
+    </div>` : ''}
+    ${mode === 'register' ? `<div class="field"><label>Твоё имя (будет на главной странице)</label><input type="text" id="authName" placeholder="Например: Анна" autocomplete="name"></div>` : ''}
+    <div class="field"><label>Электронная почта (Email)</label><input type="email" id="authEmail" placeholder="name@example.com" autocomplete="email"></div>
+    ${mode !== 'reset' ? `<div class="field"><label>Пароль</label><input type="password" id="authPass" placeholder="Минимум 6 символов" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}"></div>` : ''}
+    ${mode === 'login' ? `<div style="text-align:right;margin-top:-4px"><button type="button" data-action="auth-tab" data-mode="reset" style="background:none;border:0;color:var(--gold);font-size:12px;text-decoration:underline;padding:2px 0">Забыла пароль? Восстановить по почте</button></div>` : ''}
+    <div id="authError" style="color:#9e3f35;font-size:12px;min-height:18px;margin-top:6px"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button type="button" class="btn secondary" data-action="close-modal" style="white-space:nowrap">Отмена</button>
+      <button type="button" class="btn gold" data-action="submit-auth" data-mode="${mode}" style="white-space:nowrap">${mode === 'login' ? 'Войти' : (mode === 'reset' ? 'Отправить письмо' : 'Зарегистрироваться')}</button>
+    </div>
+  `);
+}
+
+function openNewPasswordModal() {
+  openModal(`
+    <div class="eyebrow">НОВЫЙ ПАРОЛЬ</div>
+    <h3 style="margin-top:4px">Задай новый пароль</h3>
+    <p class="muted" style="margin-bottom:14px">Ты перешла по ссылке восстановления из письма. Введи новый пароль для входа.</p>
+    <div class="field"><label>Новый пароль</label><input type="password" id="newPassInput" placeholder="Минимум 6 символов"></div>
+    <div id="newPassErr" style="color:#9e3f35;font-size:12px;min-height:18px"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button type="button" class="btn secondary" data-action="close-modal">Отмена</button>
+      <button type="button" class="btn gold" data-action="save-new-password">Сохранить пароль</button>
+    </div>
+  `);
+}
+
+async function handleAuthSubmit(mode) {
+  const emailEl = document.getElementById('authEmail');
+  const passEl = document.getElementById('authPass');
+  const nameEl = document.getElementById('authName');
+  const errEl = document.getElementById('authError');
+  const email = (emailEl?.value || '').trim().toLowerCase();
+  const pass = (passEl?.value || '').trim();
+  const name = (nameEl?.value || '').trim();
+
+  if (!email || !email.includes('@')) {
+    errEl.textContent = 'Введи корректный email';
+    return;
+  }
+  if (!sb) {
+    errEl.textContent = 'Облачная база ещё подключается, попробуй через пару секунд';
+    return;
+  }
+
+  const redirectUrl = 'https://nanaboika.github.io/moi-god/';
+
+  if (mode === 'reset') {
+    errEl.style.color = '#6d6960';
+    errEl.textContent = 'Отправляем письмо для сброса пароля...';
+    try {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl });
+      if (error) {
+        errEl.style.color = '#9e3f35';
+        if (error.message && error.message.toLowerCase().includes('rate limit')) {
+          errEl.textContent = 'Сработал лимит отправки писем (не более 2–3 в час). Проверь папку «Спам» или попробуй позже.';
+        } else {
+          errEl.textContent = error.message || 'Не удалось отправить письмо';
+        }
+        return;
+      }
+      closeModal();
+      toast('Письмо отправлено на ' + email + ' (проверь также папку «Спам»)');
+    } catch (e) {
+      errEl.style.color = '#9e3f35';
+      errEl.textContent = 'Ошибка соединения при отправке письма';
+    }
+    return;
+  }
+
+  if (pass.length < 6) {
+    errEl.textContent = 'Пароль должен быть не короче 6 символов';
+    return;
+  }
+
+  errEl.style.color = '#6d6960';
+  errEl.textContent = 'Проверяем данные...';
+  const cloudId = 'email_' + email;
+  const passHash = await hashPassword(pass);
+
+  try {
+    if (mode === 'register') {
+      const { data: authRes, error: authErr } = await sb.auth.signUp({
+        email,
+        password: pass,
+        options: {
+          emailRedirectTo: redirectUrl,
+          data: { name: name || email.split('@')[0] }
+        }
+      });
+
+      if (authErr && !authErr.message.toLowerCase().includes('already registered')) {
+        errEl.style.color = '#9e3f35';
+        if (authErr.message.toLowerCase().includes('rate limit')) {
+          errEl.textContent = 'Лимит Supabase на отправку писем (2–3 в час). Попробуй через час или проверь «Спам».';
+        } else {
+          errEl.textContent = authErr.message || 'Ошибка регистрации';
+        }
+        return;
+      }
+
+      const verified = !!(authRes?.user?.email_confirmed_at);
+      savedAccount = {
+        email,
+        name: name || email.split('@')[0],
+        hash: passHash,
+        verified
+      };
+      localStorage.setItem(ACCOUNT_KEY, JSON.stringify(savedAccount));
+      await pushToCloud();
+      closeModal();
+      render();
+      toast(verified
+        ? 'Аккаунт создан!'
+        : 'Письмо для подтверждения отправлено на ' + email + ' (проверь также «Спам»)');
+    } else {
+      let verified = false;
+      let accountName = '';
+      const { data: signInRes, error: signInErr } = await sb.auth.signInWithPassword({ email, password: pass });
+
+      if (!signInErr && signInRes?.user) {
+        verified = !!signInRes.user.email_confirmed_at;
+        accountName = signInRes.user.user_metadata?.name || '';
+      } else {
+        const { data: row, error: rowErr } = await sb
+          .from('user_plans')
+          .select('data')
+          .eq('telegram_id', cloudId)
+          .maybeSingle();
+
+        if (rowErr || !row || !row.data) {
+          errEl.style.color = '#9e3f35';
+          errEl.textContent = signInErr?.message === 'Email not confirmed'
+            ? 'Почта ещё не подтверждена — перейди по ссылке из письма (проверь «Спам»).'
+            : 'Неверный email или пароль';
+          return;
+        }
+        if (row.data._auth_hash && row.data._auth_hash !== passHash) {
+          errEl.style.color = '#9e3f35';
+          errEl.textContent = 'Неверный пароль';
+          return;
+        }
+        accountName = row.data._profile_name || '';
+      }
+
+      const { data: row } = await sb
+        .from('user_plans')
+        .select('data')
+        .eq('telegram_id', cloudId)
+        .maybeSingle();
+
+      if (row && row.data) {
+        const remoteData = { ...row.data };
+        if (!accountName && remoteData._profile_name) accountName = remoteData._profile_name;
+        delete remoteData._auth_hash;
+        delete remoteData._profile_name;
+        data = sanitizeData(remoteData);
+        syncGoalsToMonths();
+        localStorage.setItem(KEY, JSON.stringify(data));
+      }
+
+      savedAccount = {
+        email,
+        name: accountName || email.split('@')[0],
+        hash: passHash,
+        verified
+      };
+      localStorage.setItem(ACCOUNT_KEY, JSON.stringify(savedAccount));
+      setSyncLabel(getSyncPillText());
+      closeModal();
+      render();
+      toast('С возвращением, ' + savedAccount.name + '!');
+    }
+  } catch (e) {
+    errEl.style.color = '#9e3f35';
+    errEl.textContent = 'Не удалось выполнить вход';
+  }
+}
+
+async function resendVerificationEmail(email) {
+  if (!sb || !email) return;
+  const { error } = await sb.auth.resend({
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: 'https://nanaboika.github.io/moi-god/' }
+  });
+  if (error) {
+    if (error.message && error.message.toLowerCase().includes('rate limit')) {
+      toast('Лимит Supabase: не более 2–3 писем в час. Проверь папку «Спам».');
+    } else {
+      toast(error.message || 'Не удалось отправить письмо');
+    }
+  } else {
+    toast('Письмо отправлено на ' + email + ' (проверь также «Спам»)');
+  }
+}
+
+function bindSupabaseAuthListener() {
+  if (!sb || !sb.auth) return;
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      openNewPasswordModal();
+    } else if (event === 'SIGNED_IN' && session?.user) {
+      if (savedAccount && session.user.email === savedAccount.email && session.user.email_confirmed_at) {
+        savedAccount.verified = true;
+        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(savedAccount));
+        setSyncLabel(getSyncPillText());
+        if (page === 'settings') render();
+      }
+    }
+  });
+}
+
+function logoutAccount() {
+  if (sb && sb.auth) {
+    try { sb.auth.signOut(); } catch (e) {}
+  }
+  savedAccount = null;
+  localStorage.removeItem(ACCOUNT_KEY);
+  setSyncLabel(telegramUserId ? 'Telegram ✓' : 'Войти в облако');
+  render();
+  toast('Ты вышла из аккаунта');
+}
+
+function renderWheelFocusBlock() {
+  const lowSpheres = spheres
+    .map((name, i) => ({ name, idx: i, score: data.ratings[i] }))
+    .filter(x => x.score < 5);
+
+  if (!lowSpheres.length) {
+    return `<div class="empty" style="margin-top:16px">Все сферы оценены на 5 и выше. Если захочешь усилить любую из них — просто сдвинь ползунок ниже 5, и здесь появятся поля для 3 конкретных шагов.</div>`;
+  }
+
+  data.wheelActions ??= {};
+  return `
+    ${head('Сферы, требующие внимания (оценка ниже 5)', 'Запиши по 3 конкретных действия для каждой сферы, чтобы в следующем году её оценка стала выше. Все пункты автоматически появятся в разделе «Мой год» во «Входящих».')}
+    ${lowSpheres.map(item => {
+      const steps = data.wheelActions[item.idx] || ['', '', ''];
+      return `
+      <div class="focus-card">
+        <div>
+          <span class="tag warn">Оценка: ${item.score} из 10</span>
+          <h3 style="font:500 20px var(--font-serif);margin:10px 0 4px">${item.name}</h3>
+          <p class="muted">Что ты сделаешь в ${data.year} году, чтобы поднять эту сферу?</p>
+        </div>
+        <div class="focus-steps">
+          ${[0, 1, 2].map(stepIdx => `
+            <div class="focus-step-row">
+              <span>${stepIdx + 1}.</span>
+              <input type="text" data-wheel-step="${item.idx}:${stepIdx}" value="${esc(steps[stepIdx] || '')}" placeholder="Шаг ${stepIdx + 1} для роста в этой сфере...">
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    }).join('')}
+    <div style="margin-top:12px">
+      <button type="button" class="btn gold" data-action="save-wheel-steps">Сохранить шаги в план</button>
+    </div>
+  `;
+}
+
+function getPolaroidScatterStyle(idx) {
+  const angles = [-4.2, 2.8, -2.1, 4.5, -3.4, 1.9, -4.8, 3.3, -1.6, 3.9, -2.7, 2.2];
+  const shiftsY = [0, 12, -6, 14, 4, -8, 10, -4, 13, 2, -7, 9];
+  const angle = angles[idx % angles.length];
+  const shiftY = shiftsY[idx % shiftsY.length];
+  const z = (idx % 5) + 1;
+  return `transform:rotate(${angle}deg) translateY(${shiftY}px);z-index:${z}`;
+}
+
+function renderPolaroidCards(items) {
+  return `<div class="polaroid-table">
+    ${items.map((p, idx) => `
+      <div class="polaroid-card" style="${getPolaroidScatterStyle(idx)}" data-action="jump-vision-card" data-index="${p.mi}:${p.ti}" title="Открыть в месяце «${p.monthName}»">
+        <div class="polaroid-img-wrap">
+          <img src="${p.photo}" alt="${esc(p.text)}">
+        </div>
+        <div class="polaroid-caption">
+          <span class="polaroid-month">${p.monthName} ${data.year}${p.done ? ' · ✓' : ''}</span>
+          <span class="polaroid-title">${esc(p.text)}</span>
+          ${p.dueDate ? `<span class="polaroid-date">📅 ${formatRuDate(p.dueDate)}</span>` : ''}
+        </div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+function renderMonthBoard(i) {
+  const arr = data.monthly[i] || [];
+  arr.forEach(t => ensureTaskShape(t, i));
+  const doneCount = arr.filter(x => x.done).length;
+  const photoCards = arr
+    .map((t, ti) => ({ ...t, mi: i, ti, monthName: months[i] }))
+    .filter(x => x.photo);
+
+  return `
+    <div class="${visionBoardMode ? 'board-mode' : ''}">
+      <div class="sectionhead" style="margin-top:8px">
+        <div>
+          <div class="row wish-hide" style="margin-bottom:8px">
+            <button type="button" class="btn secondary sm" data-action="back-to-months">← Все месяцы</button>
+            <span class="tag">${doneCount}/${arr.length} выполнено</span>
+          </div>
+          <div class="eyebrow">${visionBoardMode ? `МОЯ КАРТА ЖЕЛАНИЙ · ${months[i].toUpperCase()} ${data.year}` : `КАРТА ЖЕЛАНИЙ МЕСЯЦА · ${data.year}`}</div>
+          <h2>${months[i]}</h2>
+          <p class="wish-hide">Добавляй желания и задачи в виде квадратиков, прикрепляй фото через «+», ставь дату и 3 первых шага.</p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn ${visionBoardMode ? 'gold' : 'secondary'}" data-action="toggle-vision-mode">
+            ${visionBoardMode ? '✕ Выйти из режима скриншота' : '📱 Режим карты желаний (для скриншота)'}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel wish-hide" style="margin-bottom:16px">
+        <div class="formgrid">
+          <div class="field" style="margin:4px 0"><label>Новое желание или цель на ${months[i].toLowerCase()}</label><input id="taskText" placeholder="Например: поездка к морю или запуск проекта"></div>
+          <div class="field" style="margin:4px 0"><label>Дата выполнения</label><input type="date" id="taskDate" value="${data.year}-${String(i + 1).padStart(2, '0')}-15"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="btn gold" data-action="add-task" data-index="${i}">+ Добавить квадратик</button>
+          <select id="taskGoal" style="background:#fcfaf5;border:1px solid var(--line);border-radius:20px;padding:9px 14px;font-size:13px;max-width:100%">
+            <option value="">Связать с целью (необязательно)</option>
+            ${data.goals.map(g => `<option>${esc(g.title)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      ${visionBoardMode ? `
+        ${photoCards.length ? renderPolaroidCards(photoCards) : '<div class="empty">В этом месяце пока нет карточек с фото. Выйди из режима скриншота и нажми «+» на квадратике, чтобы загрузить картинку.</div>'}
+      ` : (arr.length ? `
+        <div class="wish-grid">
+          ${arr.map((t, j) => `
+            <div class="wish-card">
+              <div class="wish-photo">
+                ${t.photo ? `
+                  <img src="${t.photo}" alt="${esc(t.text)}">
+                  <button type="button" class="wish-photo-del wish-hide" title="Удалить фото" data-action="remove-card-photo" data-index="${i}:${j}">×</button>
+                  <button type="button" class="wish-photo-edit wish-hide" data-action="pick-card-photo" data-index="${i}:${j}">Заменить фото</button>
+                ` : `
+                  <button type="button" class="wish-photo-add" data-action="pick-card-photo" data-index="${i}:${j}">
+                    <b>+</b>
+                    <span>Добавить фото</span>
+                  </button>
+                `}
+              </div>
+              <div class="wish-body">
+                <div class="wish-title-row">
+                  <label class="wish-title-check">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} data-toggle-task="${i}:${j}">
+                    <span class="wish-title-text" style="${t.done ? 'text-decoration:line-through;color:#999' : ''}">${esc(t.text)}</span>
+                  </label>
+                  <button type="button" class="del wish-hide" style="padding:0 4px;font-size:18px" title="Удалить" data-action="del-task" data-index="${i}:${j}">×</button>
+                </div>
+
+                <div class="wish-meta">
+                  <label class="wish-date-pill" title="Дата выполнения">
+                    <span>📅</span>
+                    <input type="date" value="${esc(t.dueDate || '')}" data-card-date="${i}:${j}">
+                  </label>
+                  ${t.goal ? `<span class="tag">${esc(t.goal)}</span>` : ''}
+                  <button type="button" class="btn secondary sm wish-hide" style="padding:3px 9px;font-size:11px" data-action="open-task-detail" data-index="${i}:${j}">${t.reminder ? '🔔' : '✎'}</button>
+                </div>
+
+                <div class="wish-steps">
+                  <div class="wish-steps-label">3 первых шага</div>
+                  ${[0, 1, 2].map(si => {
+                    const step = t.steps[si] || { text: '', done: false };
+                    return `
+                      <div class="wish-step-item">
+                        <input type="checkbox" ${step.done ? 'checked' : ''} data-card-step-done="${i}:${j}:${si}">
+                        <input type="text" value="${esc(step.text)}" placeholder="Шаг ${si + 1}..." data-card-step-text="${i}:${j}:${si}" style="${step.done ? 'text-decoration:line-through;color:#999' : ''}">
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '<div class="empty">В этом месяце пока нет квадратиков желаний. Добавь первый выше или перенеси из «Входящих».</div>')}
+    </div>
+  `;
+}
+
+const pages = {
+  home: () => {
+    const complete = [
+      Object.values(data.review).filter(Boolean).length > 0,
+      data.ratings.some(x => x !== 5),
+      Object.values(data.future).some(Boolean),
+      data.goals.length > 0,
+      Object.values(data.monthly).some(a => a && a.length),
+      data.hobbies.length > 0
+    ].filter(Boolean).length;
+
+    const userName = getUserDisplayName();
+    const greetingSuffix = userName ? `, ${esc(userName).toUpperCase()}` : '';
+
+    const janTasks = data.monthly[startMonthIdx] || [];
+    const totalExpCount = getTotalExperiencesCount();
+
+    return `
+<section class="hero">
+  <div class="eyebrow">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО${greetingSuffix}</div>
+  <h1>Твой год начинается<br>с твоего решения.</h1>
+  <p>Твои мечты начинают сбываться, когда ты делаешь управление ими ежедневной рутиной.</p>
+  <div class="hero-actions">
+    <button type="button" class="btn gold" data-nav="review">Начать планирование →</button>
+    <button type="button" class="btn secondary" data-nav="months">Мой год</button>
+  </div>
+</section>
+${!savedAccount ? `<div class="auth-banner">
+  <div>
+    <strong style="font:500 18px var(--font-serif);display:block">Сохрани свой план в облаке</strong>
+    <span class="muted">Зарегистрируйся по email, чтобы данные не потерялись и открывались на любом устройстве.</span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn gold" data-action="open-auth" data-mode="register">Регистрация</button>
+    <button type="button" class="btn secondary" data-action="open-auth" data-mode="login">Войти</button>
+  </div>
+</div>` : ''}
+<div class="stats">
+  <div class="stat clickable" data-action="open-goals-list" title="Нажми, чтобы открыть список целей"><strong>${data.goals.length}</strong><span>целей записано →</span></div>
+  <div class="stat clickable" data-action="open-experiences" title="Нажми, чтобы добавить новое впечатление"><strong>${totalExpCount} +</strong><span>новых впечатлений</span></div>
+  <div class="stat"><strong>${complete}/6</strong><span>этапов начато</span></div>
+</div>
+
+<div class="panel" style="margin-top:16px;border-color:var(--gold2);background:linear-gradient(145deg,#fffefb 0%,#faf4e8 100%)">
+  <div class="between">
+    <div>
+      <div class="eyebrow">СТАРТ ГОДА · ${months[startMonthIdx].toUpperCase()} ${data.year}</div>
+      <h3 style="font:500 22px var(--font-serif);margin:4px 0">Что запланировано на ${months[startMonthIdx].toLowerCase()} ${data.year}</h3>
+      <p class="muted">${janTasks.length ? `Запланировано желаний: ${janTasks.length} · Выполнено: ${janTasks.filter(x => x.done).length}` : `На ${months[startMonthIdx].toLowerCase()} ${data.year} пока не добавлено ни одного желания.`}</p>
+    </div>
+    <button type="button" class="btn gold" data-action="open-start-month">Открыть ${months[startMonthIdx].toLowerCase()} →</button>
+  </div>
+</div>
+
+${head('Твой маршрут', 'Проходи этапы в своём темпе. Все записи сохраняются автоматически.')}
+<div class="grid">${[
+  ['review', '01', 'Итоги года', 'Остановиться, посмотреть назад и забрать с собой только нужное.'],
+  ['wheel', '02', 'Колесо баланса', 'Посмотреть, как сейчас распределено внимание.'],
+  ['future', '03', 'Путешествие в будущее', 'Представить свою жизнь через год.'],
+  ['hobbies', '04', 'Хочу попробовать', 'Оставить место для новых открытий.'],
+  ['goals', '05', 'Желания и цели', 'Записать, чего хочется в каждой сфере.'],
+  ['months', '06', 'Мой год', 'Превратить мечты и желания в цели и конкретные шаги.']
+].map(x => `<div class="tile" data-nav="${x[0]}"><div class="num">${x[1]}</div><h3>${x[2]}</h3><p>${x[3]}</p></div>`).join('')}</div>`;
+  },
+
+  review: () => `${head('Итоги года', 'Сначала замечаем, что уже произошло. Не обесценивай маленькие победы.')}
+<div class="panel">
+  <div class="field"><label>Три главных события года</label><textarea data-review="events" placeholder="Что особенно запомнилось?">${esc(data.review.events)}</textarea></div>
+  <div class="field"><label>Чем я горжусь?</label><textarea data-review="proud" placeholder="Даже если это было непросто...">${esc(data.review.proud)}</textarea></div>
+  <div class="field"><label>Какие цели и желания удалось реализовать?</label><textarea data-review="achieved">${esc(data.review.achieved)}</textarea></div>
+  <div class="field"><label>Что не получилось? Почему?</label><textarea data-review="notdone">${esc(data.review.notdone)}</textarea></div>
+  <div class="field"><label>Какие уроки я забираю с собой?</label><textarea data-review="lessons">${esc(data.review.lessons)}</textarea></div>
+  <div class="field"><label>Что я хочу оставить в прошлом году?</label><textarea data-review="leave">${esc(data.review.leave)}</textarea></div>
+  <button type="button" class="btn gold" data-action="save-fields" data-group="review">Сохранить итоги</button>
+</div>`,
+
+  wheel: () => `${head('Колесо баланса', 'Оцени каждую сферу по шкале от 1 до 10. Сферы с оценкой ниже 5 появятся ниже как требующие внимания.')}
+<div class="panel wheelwrap">
+  <div>
+    <svg id="wheelSvg" class="wheel" viewBox="0 0 360 360"></svg>
+    <p class="muted" style="text-align:center;margin-top:8px">Шкала от 1 до 10 · Диаграмма обновляется автоматически</p>
+  </div>
+  <div>
+    ${spheres.map((s, i) => `<div class="rangeRow">
+      <div>
+        <label>${i + 1}. ${s}</label>
+        <input type="range" min="1" max="10" step="1" value="${data.ratings[i]}" data-rating="${i}">
+        <div class="rangeLabels"><span>1</span><span>5</span><span>10</span></div>
+      </div>
+      <strong id="rate${i}" style="color:${data.ratings[i] < 5 ? '#9e3f35' : 'inherit'}">${data.ratings[i]}/10</strong>
+    </div>`).join('')}
+    <div class="field"><label>Общие наблюдения по колесу баланса</label><textarea data-wheel="priority" placeholder="Запиши свои наблюдения...">${esc(data.wheelPriority)}</textarea></div>
+    <button type="button" class="btn gold" data-action="save-fields" data-group="wheel">Сохранить колесо</button>
+  </div>
+</div>
+<div id="wheelFocusSection">${renderWheelFocusBlock()}</div>`,
+
+  future: () => `${head('Путешествие в будущее', `Представь, что сегодня 31 декабря ${data.year} года. Ты оглядываешься на прожитый год. Каким он стал?`)}
+<div class="hero" style="margin-bottom:14px">
+  <div class="eyebrow">НЕ СПЕШИ. ПРЕДСТАВЬ.</div>
+  <h1 style="font-size:31px">Ты уже там. Это твой декабрь.</h1>
+  <p>Можно включить спокойную музыку, закрыть глаза и представить обычный день своей будущей жизни. Затем возвращайся и записывай то, что увидела.</p>
+</div>
+<div class="panel">
+  ${[
+    ['place', 'Где ты живёшь и как выглядит твоё пространство?'],
+    ['day', 'Как проходит твой обычный день?'],
+    ['work', 'Чем ты занимаешься и как зарабатываешь?'],
+    ['people', 'Кто рядом с тобой? Какие у тебя отношения с близкими?'],
+    ['body', 'Как ты себя чувствуешь? Как заботишься о себе?'],
+    ['joy', 'Что нового и радостного появилось в твоей жизни?'],
+    ['proud', 'За что ты благодарна себе в этом году?'],
+    ['word', 'Одним словом: каким был твой год?']
+  ].map(([k, l]) => `<div class="field"><label>${l}</label><textarea data-future="${k}" placeholder="Опиши свою картину...">${esc(data.future[k])}</textarea></div>`).join('')}
+  <button type="button" class="btn gold" data-action="save-fields" data-group="future">Сохранить моё будущее</button>
+</div>`,
+
+  goals: () => `${head('Мои желания и цели', 'Записывай важное по сферам. Если выбрать месяц, цель сразу попадёт в раздел «Мой год».')}
+<div class="panel">
+  <div class="formgrid">
+    <div class="field"><label>Жизненная сфера</label><select id="goalSphere">${spheres.map((s, i) => `<option value="${i}">${s}</option>`).join('')}</select></div>
+    <div class="field"><label>Тип</label><select id="goalType"><option>Цель</option><option>Мечта</option><option>Изменение</option></select></div>
+  </div>
+  <div class="field"><label>Чего я хочу?</label><input id="goalTitle" placeholder="Например: пробежать полумарафон"></div>
+  <div class="field"><label>Почему это важно для меня?</label><textarea id="goalWhy" placeholder="Что изменится, когда это произойдёт?"></textarea></div>
+  <div class="formgrid">
+    <div class="field"><label>Как пойму, что получилось?</label><input id="goalResult" placeholder="Измеримый результат"></div>
+    <div class="field"><label>Желаемый месяц результата</label><select id="goalMonth"><option value="">Пока не знаю</option>${months.map((m, i) => `<option value="${i}">${m}</option>`).join('')}</select></div>
+  </div>
+  <button type="button" class="btn gold" data-action="add-goal">Добавить в мой список</button>
+</div>
+${head('Мой список', 'Нажми «+ Шаг в план месяца», чтобы добавить конкретное действие.')}
+${data.goals.length ? data.goals.map((g, i) => `<div class="panel item" style="margin-bottom:12px">
+  <div class="between">
+    <div><span class="tag">${spheres[g.sphere]}</span> <span class="tag">${g.type}</span>${g.month !== '' && g.month !== undefined ? ` <span class="tag">Ориентир: ${months[+g.month]}</span>` : ''}</div>
+    <button type="button" class="del" data-action="confirm-del-goal" data-index="${i}">×</button>
+  </div>
+  <h3 style="font:500 21px var(--font-serif);margin:9px 0">${esc(g.title)}</h3>
+  ${g.why ? `<p class="muted">${esc(g.why)}</p>` : ''}
+  ${g.result ? `<p class="muted" style="margin-top:4px">Критерий: ${esc(g.result)}</p>` : ''}
+  <div class="row" style="margin-top:12px">
+    <button type="button" class="btn secondary" data-action="open-goal-modal" data-index="${i}">+ Шаг в план месяца</button>
+    <span class="muted">${(g.tasks || []).length} шагов</span>
+  </div>
+</div>`).join('') : '<div class="empty">Здесь появятся твои цели и мечты.</div>'}`,
+
+  months: () => {
+    if (activeMonth !== null) {
+      return renderMonthBoard(activeMonth);
+    }
+    const unscheduled = getUnscheduledItems();
+    return `${head('Мой год · 12 месяцев', 'Нажми на любой месяц, чтобы открыть его страницу-карту желаний с квадратиками, фото и 3 первыми шагами.')}
+<div class="months">${months.map((m, i) => {
+  const arr = data.monthly[i] || [];
+  const photosCount = arr.filter(x => x.photo).length;
+  return `<div class="month" id="monthCard${i}" data-action="open-month" data-index="${i}">
+    <div class="between" style="align-items:baseline">
+      <strong>${m}</strong>
+      ${photosCount ? `<span class="tag" style="font-size:10px">🖼 ${photosCount}</span>` : ''}
+    </div>
+    <small>${arr.filter(x => x.done).length}/${arr.length} выполнено</small>
+    <div class="progress"><i style="width:${arr.length ? 100 * arr.filter(x => x.done).length / arr.length : 0}%"></i></div>
+  </div>`;
+}).join('')}</div>
+
+${head('Входящие · Пока не установлен срок', 'Сюда автоматически подтягиваются шаги из «Колеса баланса» (сферы ниже 5) и идеи без даты из «Хочу попробовать». Как только выберешь месяц — задача перенесётся туда.')}
+<div class="panel">
+  ${unscheduled.length ? unscheduled.map(item => `
+    <div class="between item">
+      <div>
+        <span class="tag">${esc(item.badge)}</span>
+        <div style="margin-top:6px;font-size:14px">${esc(item.text)}</div>
+      </div>
+      <div class="row">
+        <select data-assign-inbox="${item.source}:${item.key}" style="background:#fcfaf5;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px">
+          <option value="">Выбрать месяц...</option>
+          ${months.map((m, mi) => `<option value="${mi}">${m}</option>`).join('')}
+        </select>
+        <button type="button" class="del" title="Убрать из входящих" data-action="dismiss-inbox-item" data-key="${item.source}:${item.key}">×</button>
+      </div>
+    </div>
+  `).join('') : '<div class="empty">Во «Входящих» пока пусто. Все задачи без срока из «Колеса баланса» и «Хочу попробовать» будут появляться здесь.</div>'}
+</div>`;
+  },
+
+  vision: () => {
+    const photos = getAllVisionPhotos();
+    return `
+      <div class="${yearBoardMode ? 'board-mode' : ''}">
+        <div class="sectionhead" style="margin-top:8px">
+          <div>
+            <div class="eyebrow">${yearBoardMode ? `МОЯ КАРТА ЖЕЛАНИЙ · ${data.year}` : `ВИЗУАЛИЗАЦИЯ · ${data.year}`}</div>
+            <h2>Карта желаний</h2>
+            <p class="wish-hide">Снимки со всех месяцев раскладываются здесь как живые бумажные фотографии на столе. Нажми на любую, чтобы перейти к её шагам.</p>
+          </div>
+          <div class="row">
+            ${photos.length ? `<button type="button" class="btn ${yearBoardMode ? 'gold' : 'secondary'}" data-action="toggle-year-board">${yearBoardMode ? '✕ Выйти из режима скриншота' : '📱 Режим скриншота (на заставку)'}</button>` : ''}
+            <button type="button" class="btn gold wish-hide" data-nav="months">+ Добавить фото в месяце</button>
+          </div>
+        </div>
+        ${photos.length ? renderPolaroidCards(photos) : `
+          <div class="empty">
+            На твоей карте желаний пока нет фотографий.<br>
+            Перейди в раздел <strong>«Мой год»</strong>, открой любой месяц и нажми <strong>«+»</strong> на квадратике желания, чтобы загрузить картинку.
+          </div>
+        `}
+      </div>
+    `;
+  },
+
+  hobbies: () => `${head('Хочу попробовать!', 'Если выбрать месяц — идея сразу попадёт в «Мой год». Если оставить «Пока не знаю» — появится во «Входящих».')}
+<div class="panel">
+  <div class="field"><label>Что хочется попробовать?</label><input id="hobbyTitle" placeholder="Например: урок верховой езды"></div>
+  <div class="formgrid">
+    <div class="field"><label>Почему мне это интересно?</label><input id="hobbyWhy" placeholder="Давно мечтала..."></div>
+    <div class="field"><label>Когда хотелось бы попробовать?</label><select id="hobbyMonth"><option value="">Пока не знаю</option>${months.map((m, i) => `<option value="${i}">${m}</option>`).join('')}</select></div>
+  </div>
+  <div class="field"><label>Первый маленький шаг</label><input id="hobbyStep" placeholder="Найти студию, узнать расписание..."></div>
+  <button type="button" class="btn gold" data-action="add-hobby">Добавить в список</button>
+</div>
+${head('Моя коллекция впечатлений', 'Отмечай, что уже попробовала — даже если решила, что это не твоё.')}
+${data.hobbies.length ? data.hobbies.map((h, i) => `<div class="panel item" style="margin-bottom:12px">
+  <div class="between">
+    <div><span class="tag">${h.month === '' || h.month === undefined ? 'Во входящих (без даты)' : months[+h.month]}</span> <span class="tag">${h.done ? 'Попробовала ✓' : 'Хочу попробовать'}</span></div>
+    <button type="button" class="del" data-action="del-hobby" data-index="${i}">×</button>
+  </div>
+  <div class="between">
+    <h3 style="font:500 20px var(--font-serif);margin:8px 0">${esc(h.title)}</h3>
+    <button type="button" class="btn secondary" data-action="toggle-hobby" data-index="${i}">${h.done ? 'Вернуть в список' : 'Я попробовала!'}</button>
+  </div>
+  <p class="muted">${esc(h.why)}${h.step ? ' · Первый шаг: ' + esc(h.step) : ''}</p>
+</div>`).join('') : '<div class="empty">Твоя коллекция новых впечатлений пока пуста. Это легко исправить.</div>'}`,
+
+  settings: () => `${head('Аккаунт и данные', 'Профиль, синхронизация между устройствами и резервная копия записей.')}
+<div class="panel">
+  <h3 style="font:500 22px var(--font-serif);margin:0 0 6px">Облачный аккаунт</h3>
+  ${savedAccount ? `
+    <div class="row" style="margin-bottom:8px">
+      <span class="tag">${esc(savedAccount.email)}</span>
+      <span class="tag ${savedAccount.verified ? 'remind' : 'warn'}">${savedAccount.verified ? 'Почта подтверждена ✓' : 'Почта не подтверждена'}</span>
+    </div>
+    <div class="field" style="max-width:340px">
+      <label>Твоё имя (отображается на главной странице)</label>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="profileNameInput" value="${esc(savedAccount.name || '')}" placeholder="Введи своё имя">
+        <button type="button" class="btn gold" data-action="save-profile-name" style="white-space:nowrap">Сохранить</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn secondary" data-action="sync-now">Обновить из облака</button>
+      ${!savedAccount.verified ? `<button type="button" class="btn secondary" data-action="resend-verify" data-email="${esc(savedAccount.email)}">Отправить письмо подтверждения</button>` : ''}
+      <button type="button" class="btn secondary" data-action="open-auth" data-mode="reset">Сменить пароль</button>
+      <button type="button" class="btn danger" data-action="logout">Выйти из аккаунта</button>
+    </div>
+  ` : `
+    <p class="muted">${telegramUserId ? 'Сейчас записи привязаны к твоему Telegram. Зарегистрируйся по email, чтобы указать имя, открывать план в любом браузере и восстанавливать доступ по почте.' : 'Зарегистрируйся по email и паролю, чтобы сохранить свой план в облаке, указать имя и заходить с любого устройства.'}</p>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn gold" data-action="open-auth" data-mode="register">Зарегистрироваться</button>
+      <button type="button" class="btn secondary" data-action="open-auth" data-mode="login">Войти в аккаунт</button>
+    </div>
+  `}
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+  <div class="field"><label>Год планирования</label><input type="number" id="planYear" min="2027" max="2100" value="${data.year}"></div>
+  <button type="button" class="btn gold" data-action="change-year">Сохранить год</button>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+  <h3 style="font:500 22px var(--font-serif);margin:0 0 6px">Резервная копия (JSON)</h3>
+  <p class="muted">Скачай файл со своими данными, чтобы хранить его отдельно.</p>
+  <div class="row" style="margin-top:12px">
+    <button type="button" class="btn secondary" data-action="export-data">Скачать мои данные</button>
+    <label class="btn secondary" style="cursor:pointer">Импортировать<input type="file" id="importFileInput" accept="application/json" hidden></label>
+  </div>
+</div>`
+};
+
+function wire() {
+  if (page === 'wheel') drawWheel();
+  const imp = document.getElementById('importFileInput');
+  if (imp) imp.onchange = importData;
+}
+
+function saveFields(group) {
+  document.querySelectorAll(`[data-${group}]`).forEach(el => {
+    const k = el.dataset[group];
+    if (group === 'review') data.review[k] = el.value;
+    else if (group === 'future') data.future[k] = el.value;
+    else if (group === 'wheel') data.wheelPriority = el.value;
+  });
+  save(true);
+}
+
+function setRating(i, v) {
+  const prev = data.ratings[i];
+  const next = +v;
+  data.ratings[i] = next;
+  const lbl = document.getElementById('rate' + i);
+  if (lbl) {
+    lbl.textContent = next + '/10';
+    lbl.style.color = next < 5 ? '#9e3f35' : 'inherit';
+  }
+  drawWheel();
+  if ((prev < 5) !== (next < 5)) {
+    const focusBox = document.getElementById('wheelFocusSection');
+    if (focusBox) focusBox.innerHTML = renderWheelFocusBlock();
+  }
+  save(false);
+}
+
+function drawWheel() {
+  const svg = document.getElementById('wheelSvg');
+  if (!svg) return;
+  const cx = 180, cy = 180, r = 135, n = 8, pts = [];
+  for (let j = 0; j < n; j++) {
+    const a = -Math.PI / 2 + j * 2 * Math.PI / n;
+    const rr = r * data.ratings[j] / 10;
+    pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)].join(','));
+  }
+  let s = '';
+  for (let ring = 2; ring <= 10; ring += 2) {
+    const p = [];
+    for (let j = 0; j < n; j++) {
+      const a = -Math.PI / 2 + j * 2 * Math.PI / n;
+      p.push([cx + r * ring / 10 * Math.cos(a), cy + r * ring / 10 * Math.sin(a)].join(','));
+    }
+    s += `<polygon points="${p.join(' ')}" fill="none" stroke="#e2d9c9" stroke-width="1"/>`;
+  }
+  for (let j = 0; j < n; j++) {
+    const a = -Math.PI / 2 + j * 2 * Math.PI / n;
+    s += `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(a)}" y2="${cy + r * Math.sin(a)}" stroke="#e2d9c9"/>`;
+  }
+  s += `<polygon points="${pts.join(' ')}" fill="rgba(157,122,60,.22)" stroke="#9d7a3c" stroke-width="2"/>`;
+  pts.forEach(p => {
+    const [x, y] = p.split(',');
+    s += `<circle cx="${x}" cy="${y}" r="4.5" fill="#8b692e"/>`;
+  });
+  s += `<circle cx="${cx}" cy="${cy}" r="3" fill="#8b692e"/>`;
+  spheres.forEach((v, j) => {
+    const a = -Math.PI / 2 + j * 2 * Math.PI / n;
+    const x = cx + 158 * Math.cos(a);
+    const y = cy + 158 * Math.sin(a);
+    s += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="600" fill="#6d6960">${j + 1}</text>`;
+  });
+  svg.innerHTML = s;
+}
+
+function addGoal() {
+  const title = document.getElementById('goalTitle').value.trim();
+  if (!title) { toast('Напиши, чего ты хочешь'); return; }
+  const monthVal = document.getElementById('goalMonth').value;
+  const goalId = 'g_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  const why = document.getElementById('goalWhy').value;
+  const goalObj = {
+    id: goalId,
+    title,
+    sphere: +document.getElementById('goalSphere').value,
+    type: document.getElementById('goalType').value,
+    why,
+    result: document.getElementById('goalResult').value,
+    month: monthVal,
+    tasks: []
+  };
+  if (monthVal !== '') {
+    const mi = +monthVal;
+    data.monthly[mi] ??= [];
+    data.monthly[mi].push({
+      text: title,
+      goal: title,
+      goalId: goalId,
+      autoFromGoal: true,
+      done: false,
+      photo: '',
+      dueDate: '',
+      steps: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
+      note: why,
+      reminder: false,
+      reminderTime: '10:00'
+    });
+    goalObj.tasks.push({ month: mi, text: title, done: false });
+  }
+  data.goals.push(goalObj);
+  save();
+  render();
+  if (monthVal !== '') {
+    toast('Цель добавлена в раздел «Мой год» на ' + months[+monthVal].toLowerCase());
+  }
+}
+
+function confirmDeleteGoal(i) {
+  openModal(`
+    <h3>Удалить цель?</h3>
+    <p class="muted" style="margin-bottom:18px">Цель «${esc(data.goals[i].title)}» будет удалена из списка.</p>
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" class="btn secondary" data-action="close-modal">Отмена</button>
+      <button type="button" class="btn danger" data-action="del-goal" data-index="${i}">Удалить</button>
+    </div>
+  `);
+}
+
+function deleteGoal(i) {
+  const g = data.goals[i];
+  if (g) {
+    Object.keys(data.monthly).forEach(mi => {
+      data.monthly[mi] = (data.monthly[mi] || []).filter(t => !(t.autoFromGoal && ((g.id && t.goalId === g.id) || t.goal === g.title)));
+    });
+  }
+  data.goals.splice(i, 1);
+  closeModal();
+  save();
+  render();
+}
+
+function openGoalActionModal(i) {
+  const g = data.goals[i];
+  openModal(`
+    <div class="eyebrow">ПЛАН ДЕЙСТВИЙ</div>
+    <h3 style="margin-top:4px">${esc(g.title)}</h3>
+    <div class="field"><label>В каком месяце сделать шаг?</label><select id="modalActionMonth">${months.map((m, idx) => `<option value="${idx}" ${String(g.month) === String(idx) ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+    <div class="field"><label>Какое конкретное действие?</label><input id="modalActionText" placeholder="Например: записаться на пробное занятие"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px">
+      <button type="button" class="btn secondary" data-action="close-modal">Отмена</button>
+      <button type="button" class="btn gold" data-action="save-goal-action" data-index="${i}">Добавить в план</button>
+    </div>
+  `);
+}
+
+function saveGoalAction(i) {
+  const text = document.getElementById('modalActionText').value.trim();
+  if (!text) { toast('Напиши действие'); return; }
+  const mi = +document.getElementById('modalActionMonth').value;
+  const g = data.goals[i];
+  g.tasks ??= [];
+  g.tasks.push({ month: mi, text, done: false });
+  data.monthly[mi] ??= [];
+  data.monthly[mi].push({
+    text,
+    goal: g.title,
+    done: false,
+    photo: '',
+    dueDate: '',
+    steps: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
+    note: '',
+    reminder: false,
+    reminderTime: '10:00'
+  });
+  closeModal();
+  save();
+  render();
+}
+
+function addHobby() {
+  const title = document.getElementById('hobbyTitle').value.trim();
+  if (!title) { toast('Добавь увлечение'); return; }
+  const monthVal = document.getElementById('hobbyMonth').value;
+  const why = document.getElementById('hobbyWhy').value;
+  const step = document.getElementById('hobbyStep').value;
+  const hobbyId = 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  data.hobbies.push({
+    id: hobbyId,
+    title,
+    why,
+    month: monthVal,
+    step,
+    done: false
+  });
+  if (monthVal !== '') {
+    const mi = +monthVal;
+    data.monthly[mi] ??= [];
+    data.monthly[mi].push({
+      text: title,
+      goal: 'Хочу попробовать',
+      hobbyId,
+      done: false,
+      photo: '',
+      dueDate: '',
+      steps: [{ text: step || '', done: false }, { text: '', done: false }, { text: '', done: false }],
+      note: why,
+      reminder: false,
+      reminderTime: '10:00'
+    });
+    toast('Добавлено в раздел «Мой год» на ' + months[mi].toLowerCase());
+  } else {
+    toast('Добавлено в «Мой год» во «Входящие»');
+  }
+  save(false);
+  render();
+}
+
+function openMonth(i) {
+  activeMonth = i;
+  visionBoardMode = false;
+  render();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function addTask(i) {
+  const text = document.getElementById('taskText').value.trim();
+  if (!text) { toast('Напиши название желания или задачи'); return; }
+  const dueDate = document.getElementById('taskDate')?.value || '';
+  const goal = document.getElementById('taskGoal')?.value || '';
+  data.monthly[i] ??= [];
+  data.monthly[i].push({
+    text,
+    goal,
+    done: false,
+    photo: '',
+    dueDate,
+    steps: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
+    note: '',
+    reminder: false,
+    reminderTime: '10:00'
+  });
+  save();
+  render();
+}
+
+function openTaskDetailModal(mi, ti) {
+  const t = data.monthly[mi]?.[ti];
+  if (!t) return;
+  ensureTaskShape(t, mi);
+  const defaultDate = t.dueDate || `${data.year}-${String(mi + 1).padStart(2, '0')}-15`;
+  openModal(`
+    <div class="eyebrow">${months[mi].toUpperCase()} ${data.year}</div>
+    <h3 style="margin-top:4px">${esc(t.text)}</h3>
+    ${t.goal ? `<div style="margin-bottom:10px"><span class="tag">${esc(t.goal)}</span></div>` : ''}
+    <div class="field">
+      <label>Заметка к задаче</label>
+      <textarea id="detailNote" placeholder="Детали, контакты, идеи, ссылки...">${esc(t.note || '')}</textarea>
+    </div>
+    <div class="formgrid">
+      <div class="field">
+        <label>Дата выполнения</label>
+        <input type="date" id="detailDate" value="${esc(defaultDate)}">
+      </div>
+      <div class="field">
+        <label>Время напоминания</label>
+        <input type="time" id="detailTime" value="${esc(t.reminderTime || '10:00')}">
+      </div>
+    </div>
+    <label class="check" style="margin-top:4px">
+      <input type="checkbox" id="detailReminder" ${t.reminder ? 'checked' : ''}>
+      <span>Включить напоминание в браузере в выбранный день и время</span>
+    </label>
+    <div class="row" style="justify-content:space-between;margin-top:16px">
+      <button type="button" class="btn secondary sm" data-action="export-ics" data-index="${mi}:${ti}">📅 В календарь (.ics)</button>
+      <div class="row">
+        <button type="button" class="btn secondary" data-action="close-modal">Отмена</button>
+        <button type="button" class="btn gold" data-action="save-task-detail" data-index="${mi}:${ti}">Сохранить</button>
+      </div>
+    </div>
+  `);
+}
+
+async function saveTaskDetail(mi, ti) {
+  const t = data.monthly[mi]?.[ti];
+  if (!t) return;
+  t.note = document.getElementById('detailNote').value.trim();
+  t.dueDate = document.getElementById('detailDate').value;
+  t.reminderTime = document.getElementById('detailTime').value || '10:00';
+  t.reminder = document.getElementById('detailReminder').checked;
+  t.notified = false;
+
+  if (t.reminder) {
+    if ('Notification' in window && Notification.permission === 'default') {
+      try { await Notification.requestPermission(); } catch (e) {}
+    }
+    toast('Заметка и напоминание сохранены');
+  } else {
+    toast('Заметка сохранена');
+  }
+  closeModal();
+  save(false);
+  render();
+}
+
+function downloadTaskIcs(mi, ti) {
+  const t = data.monthly[mi]?.[ti];
+  if (!t) return;
+  const dateStr = (document.getElementById('detailDate')?.value || t.dueDate || `${data.year}-${String(mi + 1).padStart(2, '0')}-15`).replace(/-/g, '');
+  const timeParts = (document.getElementById('detailTime')?.value || t.reminderTime || '10:00').split(':');
+  const hh = (timeParts[0] || '10').padStart(2, '0');
+  const mm = (timeParts[1] || '00').padStart(2, '0');
+  const note = (document.getElementById('detailNote')?.value || t.note || '').replace(/\n/g, '\\n');
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//MOI GOD//Planner//RU',
+    'BEGIN:VEVENT',
+    `UID:moigod-${Date.now()}@planner`,
+    `DTSTAMP:${dateStr}T${hh}${mm}00`,
+    `DTSTART:${dateStr}T${hh}${mm}00`,
+    `DTEND:${dateStr}T${hh}${mm}00`,
+    `SUMMARY:${t.text}`,
+    `DESCRIPTION:${note}`,
+    'BEGIN:VALARM',
+    'TRIGGER:-PT15M',
+    'ACTION:DISPLAY',
+    `DESCRIPTION:${t.text}`,
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'napominanie.ics';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Файл для календаря скачан');
+}
+
+function checkDueReminders() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const currentTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  let changed = false;
+
+  Object.keys(data.monthly || {}).forEach(mi => {
+    (data.monthly[mi] || []).forEach(t => {
+      if (t.reminder && !t.done && !t.notified && t.dueDate && t.dueDate <= today && (t.dueDate < today || (t.reminderTime || '10:00') <= currentTime)) {
+        t.notified = true;
+        changed = true;
+        toast('🔔 Напоминание: ' + t.text);
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification('МОЙ ГОД — Напоминание', { body: t.text }); } catch (e) {}
+        }
+      }
+    });
+  });
+  if (changed) save(false);
+}
+setInterval(checkDueReminders, 30000);
+
+function compressImageToDataUrl(file, maxSize = 640, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxSize || h > maxSize) {
+          if (w > h) { h = Math.round(h * maxSize / w); w = maxSize; }
+          else { w = Math.round(w * maxSize / h); h = maxSize; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function changeYear() {
+  const y = +document.getElementById('planYear').value;
+  if (y < 2027 || y > 2100) {
+    toast('Укажи 2027 год или позже');
+    return;
+  }
+  data.year = y;
+  save();
+  render();
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'moi-god-' + data.year + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Файл подготовлен');
+}
+
+function importData(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      data = sanitizeData(JSON.parse(r.result));
+      syncGoalsToMonths();
+      save();
+      render();
+      toast('Данные импортированы');
+    } catch (err) {
+      toast('Не удалось прочитать файл');
+    }
+  };
+  r.readAsText(f);
+}
+
+function resolveEventElement(e) {
+  if (!e) return null;
+  let t = e.target;
+  if (t && t.nodeType === 3) t = t.parentElement;
+  if (t && typeof t.closest === 'function') return t;
+  const pt = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+  if (pt && typeof document.elementFromPoint === 'function') {
+    const el = document.elementFromPoint(pt.clientX, pt.clientY);
+    if (el) return el.nodeType === 3 ? el.parentElement : el;
+  }
+  return null;
+}
+
+function processActionButton(actEl) {
+  if (!actEl) return false;
+  const action = actEl.dataset.action;
+  const idx = actEl.dataset.index;
+  haptic('light');
+
+  if (action === 'open-mobile-menu') openMobileMenuModal();
+  else if (action === 'open-auth') openAuthModal(actEl.dataset.mode || (savedAccount ? 'login' : 'register'));
+  else if (action === 'auth-tab') openAuthModal(actEl.dataset.mode);
+  else if (action === 'submit-auth') handleAuthSubmit(actEl.dataset.mode);
+  else if (action === 'resend-verify') resendVerificationEmail(actEl.dataset.email || savedAccount?.email);
+  else if (action === 'save-profile-name') {
+    const inp = document.getElementById('profileNameInput');
+    const newName = (inp?.value || '').trim();
+    if (!newName) { toast('Введи имя'); return true; }
+    if (savedAccount) {
+      savedAccount.name = newName;
+      localStorage.setItem(ACCOUNT_KEY, JSON.stringify(savedAccount));
+      setSyncLabel(getSyncPillText());
+      pushToCloud();
+      render();
+      toast('Имя сохранено!');
+    }
+  }
+  else if (action === 'save-new-password') {
+    const np = (document.getElementById('newPassInput')?.value || '').trim();
+    const err = document.getElementById('newPassErr');
+    if (np.length < 6) { if (err) err.textContent = 'Минимум 6 символов'; return true; }
+    if (sb && sb.auth) {
+      sb.auth.updateUser({ password: np }).then(async ({ error }) => {
+        if (error) {
+          if (err) err.textContent = error.message || 'Не удалось обновить пароль';
+        } else {
+          if (savedAccount) {
+            savedAccount.hash = await hashPassword(np);
+            localStorage.setItem(ACCOUNT_KEY, JSON.stringify(savedAccount));
+            await pushToCloud();
+          }
+          closeModal();
+          toast('Новый пароль сохранён!');
+        }
+      });
+    }
+  }
+  else if (action === 'open-goals-list') openGoalsListModal();
+  else if (action === 'go-goals-page') { closeModal(); nav('goals'); }
+  else if (action === 'open-experiences') openExperiencesModal();
+  else if (action === 'add-experience') {
+    const inp = document.getElementById('newExpInput');
+    const title = (inp?.value || '').trim();
+    if (!title) { toast('Напиши, что нового ты попробовала'); return true; }
+    data.experiences ??= [];
+    data.experiences.unshift({ title, date: new Date().toISOString().slice(0, 10) });
+    save(false);
+    render();
+    openExperiencesModal();
+    toast('+1 новое впечатление!');
+  }
+  else if (action === 'del-experience') {
+    data.experiences.splice(+idx, 1);
+    save(false);
+    render();
+    openExperiencesModal();
+  }
+  else if (action === 'open-start-month') nav('months', { month: startMonthIdx });
+  else if (action === 'logout') logoutAccount();
+  else if (action === 'sync-now') initCloud();
+  else if (action === 'close-modal') closeModal();
+  else if (action === 'save-fields') saveFields(actEl.dataset.group);
+  else if (action === 'save-wheel-steps') {
+    save(true);
+    toast('Шаги сохранены и добавлены в «Мой год → Входящие»');
+  }
+  else if (action === 'dismiss-inbox-item') {
+    const rawKey = actEl.dataset.key || '';
+    const colonIdx = rawKey.indexOf(':');
+    const source = rawKey.slice(0, colonIdx);
+    const key = rawKey.slice(colonIdx + 1);
+    if (source === 'wheel') {
+      data.wheelScheduled ??= {};
+      data.wheelScheduled[key] = true;
+    } else if (source === 'hobby') {
+      const h = (data.hobbies || []).find(x => x.id === key);
+      if (h) h._dismissedInbox = true;
+    }
+    save(true);
+    render();
+  }
+  else if (action === 'add-goal') addGoal();
+  else if (action === 'confirm-del-goal') confirmDeleteGoal(+idx);
+  else if (action === 'del-goal') deleteGoal(+idx);
+  else if (action === 'open-goal-modal') openGoalActionModal(+idx);
+  else if (action === 'save-goal-action') saveGoalAction(+idx);
+  else if (action === 'open-month') openMonth(+idx);
+  else if (action === 'back-to-months') { activeMonth = null; visionBoardMode = false; render(); }
+  else if (action === 'toggle-vision-mode') {
+    visionBoardMode = !visionBoardMode;
+    render();
+    if (visionBoardMode) toast('Режим скриншота включён — сделай снимок экрана на заставку');
+  }
+  else if (action === 'toggle-year-board') {
+    yearBoardMode = !yearBoardMode;
+    render();
+    if (yearBoardMode) toast('Режим скриншота включён — сделай снимок экрана на заставку');
+  }
+  else if (action === 'jump-vision-card') {
+    const [mi] = idx.split(':').map(Number);
+    nav('months', { month: mi });
+  }
+  else if (action === 'pick-card-photo') {
+    const [mi, ti] = idx.split(':').map(Number);
+    pendingPhotoTarget = { mi, ti };
+    const fileInp = document.getElementById('cardPhotoInput');
+    if (fileInp) { fileInp.value = ''; fileInp.click(); }
+  }
+  else if (action === 'remove-card-photo') {
+    const [mi, ti] = idx.split(':').map(Number);
+    if (data.monthly[mi]?.[ti]) {
+      data.monthly[mi][ti].photo = '';
+      save(true);
+      render();
+    }
+  }
+  else if (action === 'open-task-detail') {
+    const [mi, ti] = idx.split(':').map(Number);
+    openTaskDetailModal(mi, ti);
+  }
+  else if (action === 'save-task-detail') {
+    const [mi, ti] = idx.split(':').map(Number);
+    saveTaskDetail(mi, ti);
+  }
+  else if (action === 'export-ics') {
+    const [mi, ti] = idx.split(':').map(Number);
+    downloadTaskIcs(mi, ti);
+  }
+  else if (action === 'add-task') addTask(+idx);
+  else if (action === 'del-task') {
+    const [mi, ti] = idx.split(':').map(Number);
+    const removed = data.monthly[mi]?.[ti];
+    if (removed && removed.autoFromGoal) {
+      const g = data.goals.find(x => (removed.goalId && x.id === removed.goalId) || x.title === removed.goal);
+      if (g) g._removedFromMonth = true;
+    }
+    data.monthly[mi].splice(ti, 1);
+    save(true);
+    render();
+  }
+  else if (action === 'add-hobby') addHobby();
+  else if (action === 'del-hobby') { data.hobbies.splice(+idx, 1); save(); render(); }
+  else if (action === 'toggle-hobby') {
+    data.hobbies[+idx].done = !data.hobbies[+idx].done;
+    save();
+    render();
+    if (data.hobbies[+idx].done) toast('+1 в копилку новых впечатлений!');
+  }
+  else if (action === 'change-year') changeYear();
+  else if (action === 'export-data') exportData();
+  else return false;
+
+  return true;
+}
+
+function fireElementInteraction(el) {
+  if (!el) return false;
+  if (el.dataset && el.dataset.mobileNav) {
+    const targetPage = el.dataset.mobileNav;
+    closeModal();
+    nav(targetPage);
+    return true;
+  }
+  if (el.dataset && (el.dataset.page || el.dataset.nav)) {
+    nav(el.dataset.page || el.dataset.nav);
+    return true;
+  }
+  if (el.dataset && el.dataset.action) {
+    return processActionButton(el);
+  }
+  return false;
+}
+
+// Единая обработка касаний и кликов без гонки событий в Telegram WebView
+let touchStartInfo = null;
+let lastTouchHandledAt = 0;
+
+document.addEventListener('touchstart', (e) => {
+  if (e.touches && e.touches.length === 1) {
+    touchStartInfo = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      target: resolveEventElement(e)
+    };
+  }
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  if (!touchStartInfo || !e.changedTouches || !e.changedTouches.length) return;
+  const dx = Math.abs(e.changedTouches[0].clientX - touchStartInfo.x);
+  const dy = Math.abs(e.changedTouches[0].clientY - touchStartInfo.y);
+  const startEl = touchStartInfo.target;
+  touchStartInfo = null;
+
+  if (dx > 12 || dy > 12 || !startEl) return;
+
+  if (startEl.id === 'modalBackdrop') {
+    lastTouchHandledAt = Date.now();
+    closeModal();
+    return;
+  }
+
+  const targetCtrl = startEl.closest('[data-mobile-nav], [data-page], [data-nav], [data-action]');
+  if (targetCtrl && targetCtrl.dataset.action !== 'pick-card-photo') {
+    lastTouchHandledAt = Date.now();
+    fireElementInteraction(targetCtrl);
+  }
+}, { passive: true });
+
+document.addEventListener('click', (e) => {
+  if (Date.now() - lastTouchHandledAt < 400) return;
+
+  const el = resolveEventElement(e);
+  if (!el) return;
+
+  if (el.id === 'modalBackdrop') {
+    closeModal();
+    return;
+  }
+
+  const targetCtrl = el.closest('[data-mobile-nav], [data-page], [data-nav], [data-action]');
+  if (targetCtrl) {
+    fireElementInteraction(targetCtrl);
+  }
+});
+
+document.getElementById('cardPhotoInput').onchange = async (e) => {
+  const file = e.target.files?.[0];
+  if (!file || !pendingPhotoTarget) return;
+  const { mi, ti } = pendingPhotoTarget;
+  pendingPhotoTarget = null;
+  try {
+    toast('Загружаем фото...');
+    const compressed = await compressImageToDataUrl(file);
+    if (data.monthly[mi]?.[ti]) {
+      data.monthly[mi][ti].photo = compressed;
+      save(true);
+      render();
+    }
+  } catch (err) {
+    toast('Не удалось загрузить фото');
+  }
+};
+
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.dataset.rating !== undefined) {
+    setRating(+el.dataset.rating, el.value);
+  } else if (el.dataset.wheelStep) {
+    const [si, stepIdx] = el.dataset.wheelStep.split(':').map(Number);
+    data.wheelActions ??= {};
+    data.wheelActions[si] ??= ['', '', ''];
+    data.wheelActions[si][stepIdx] = el.value;
+    if (data.wheelScheduled && data.wheelScheduled[`${si}_${stepIdx}`]) {
+      delete data.wheelScheduled[`${si}_${stepIdx}`];
+    }
+    save(false);
+  } else if (el.dataset.cardStepText) {
+    const [mi, ti, si] = el.dataset.cardStepText.split(':').map(Number);
+    if (data.monthly[mi]?.[ti]?.steps?.[si]) {
+      data.monthly[mi][ti].steps[si].text = el.value;
+      save(false);
+    }
+  } else if (el.dataset.review) {
+    data.review[el.dataset.review] = el.value;
+    save(false);
+  } else if (el.dataset.future) {
+    data.future[el.dataset.future] = el.value;
+    save(false);
+  } else if (el.dataset.wheel) {
+    data.wheelPriority = el.value;
+    save(false);
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.dataset.toggleTask) {
+    const [mi, ti] = el.dataset.toggleTask.split(':').map(Number);
+    data.monthly[mi][ti].done = el.checked;
+    save(false);
+    render();
+  } else if (el.dataset.cardDate) {
+    const [mi, ti] = el.dataset.cardDate.split(':').map(Number);
+    if (data.monthly[mi]?.[ti]) {
+      data.monthly[mi][ti].dueDate = el.value;
+      save(true);
+    }
+  } else if (el.dataset.cardStepDone) {
+    const [mi, ti, si] = el.dataset.cardStepDone.split(':').map(Number);
+    if (data.monthly[mi]?.[ti]?.steps?.[si]) {
+      data.monthly[mi][ti].steps[si].done = el.checked;
+      save(false);
+      render();
+    }
+  } else if (el.dataset.assignInbox && el.value !== '') {
+    const raw = el.dataset.assignInbox;
+    const colonIdx = raw.indexOf(':');
+    const source = raw.slice(0, colonIdx);
+    const key = raw.slice(colonIdx + 1);
+    const mi = +el.value;
+
+    if (source === 'wheel') {
+      const [si, stepIdx] = key.split('_').map(Number);
+      const text = ((data.wheelActions[si] || [])[stepIdx] || '').trim();
+      if (text) {
+        data.monthly[mi] ??= [];
+        data.monthly[mi].push({
+          text,
+          goal: spheres[si],
+          done: false,
+          photo: '',
+          dueDate: '',
+          steps: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
+          note: '',
+          reminder: false,
+          reminderTime: '10:00'
+        });
+        data.wheelScheduled ??= {};
+        data.wheelScheduled[key] = true;
+        save(false);
+        activeMonth = mi;
+        toast('Перенесено в план на ' + months[mi].toLowerCase());
+        render();
+      }
+    } else if (source === 'hobby') {
+      const h = (data.hobbies || []).find(x => x.id === key);
+      if (h) {
+        h.month = String(mi);
+        data.monthly[mi] ??= [];
+        data.monthly[mi].push({
+          text: h.title,
+          goal: 'Хочу попробовать',
+          hobbyId: h.id,
+          done: false,
+          photo: '',
+          dueDate: '',
+          steps: [{ text: h.step || '', done: false }, { text: '', done: false }, { text: '', done: false }],
+          note: h.why || '',
+          reminder: false,
+          reminderTime: '10:00'
+        });
+        save(false);
+        activeMonth = mi;
+        toast('Перенесено в план на ' + months[mi].toLowerCase());
+        render();
+      }
+    }
+  }
+});
+
+// Мгновенный запуск интерфейса (0 мс задержки) и асинхронная подгрузка SDK в фоне
+render();
+
+(async function bootstrapExternalSdks() {
+  const tgLoaded = await loadExternalScript('https://telegram.org/js/telegram-web-app.js');
+  if (tgLoaded) {
+    setupTelegramWebApp();
+    if (getUserDisplayName() && page === 'home') render();
+  }
+  const sbLoaded = await loadExternalScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+  if (sbLoaded && window.supabase) {
+    try {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      bindSupabaseAuthListener();
+      await initCloud();
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
